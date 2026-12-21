@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Procedure Library — Acervo Técnico Local</title>
+    <meta name="description" content="Biblioteca local-first de procedimentos técnicos, fichas de equipamento e checklists de manutenção com versionamento, revisão, importação PCM Direto e exportação MD/PDF/DOCX." />
+    <meta property="og:title" content="Procedure Library — Acervo Técnico Local" />
+    <meta property="og:description" content="Biblioteca local-first de procedimentos técnicos, fichas de equipamento e checklists de manutenção com versionamento, revisão, importação PCM Direto e exportação MD/PDF/DOCX." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#004AC6" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="ProcedureLib" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <script>
+      (function () {
+        try {
+          var mode = localStorage.getItem('procedure_library_theme') || 'system';
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = mode === 'dark' || (mode === 'system' && prefersDark);
+          document.documentElement.classList.toggle('dark', isDark);
+          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+          var metaTheme = document.querySelector('meta[name="theme-color"]');
+          if (metaTheme) metaTheme.setAttribute('content', isDark ? '#000000' : '#004AC6');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

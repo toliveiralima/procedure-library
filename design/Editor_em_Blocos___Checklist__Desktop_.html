@@ -1,0 +1,660 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editor: CHK-MNT-019 — Procedure Library</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f534b3ad2e595f76===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'royal-blue': '#2563EB',
+        'indigo-accent': '#4338CA',
+        'deep-indigo': '#1E1B4B',
+        'indigo-tint': '#EEF2FF',
+        'slate-ink': '#0F172A',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#4E45D5',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E3DFFF',
+        'light-on-secondary-container': '#1F00A4',
+        'light-tertiary': '#1E1B4B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C6D7',
+        'light-error': '#BF0715',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000B',
+        'light-warning': '#9B4500',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDBCA',
+        'light-on-warning-container': '#331200',
+        'light-success': '#006D30',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#95F8A7',
+        'light-on-success-container': '#00210A',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#C3C0FF',
+        'dark-on-secondary': '#1F00A4',
+        'dark-secondary-container': '#3A2DC2',
+        'dark-on-secondary-container': '#E3DFFF',
+        'dark-tertiary': '#C4C1FB',
+        'dark-on-tertiary': '#2D2A5B',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434655',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000B',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-warning': '#FFB68E',
+        'dark-on-warning': '#532200',
+        'dark-warning-container': '#763300',
+        'dark-on-warning-container': '#FFDBCA',
+        'dark-success': '#79DB8D',
+        'dark-on-success': '#003916',
+        'dark-success-container': '#005323',
+        'dark-on-success-container': '#95F8A7',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- LINHA 1: Cabeçalho superior -->
+    <header class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-lg py-gutter-sm">
+      <div class="max-w-[1392px] mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <div class="w-[36px] h-[36px] rounded border border-dashed border-light-outline dark:border-dark-outline bg-light-surface-container-low dark:bg-dark-surface-container shrink-0" role="img" aria-label="Espaço reservado para logotipo SVG oficial" title="Espaço reservado para logotipo SVG oficial"></div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface leading-tight">Procedure Library</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Acervo Técnico Local</span>
+          </div>
+        </div>
+
+        <div class="flex-1 min-w-[240px] max-w-xl">
+          <label data-component-id="input-field-search" data-component-type="input-field" data-component-variant="search" class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm sr-only">Buscar na biblioteca</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-gutter-md pointer-events-none" aria-hidden="true">search</span>
+              <input type="search" placeholder="Buscar por código, equipamento ou etapa..." class="w-full min-h-[44px] pl-[44px] pr-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body text-body-md">
+            </div>
+          </label>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">cloud_off</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Local</span>
+          </span>
+          <button type="button" aria-label="Idioma atual: Português (BR)" class="inline-flex items-center justify-center min-h-[44px] px-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low">
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm">PT-BR</span>
+          </button>
+          <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Alternar tema claro e escuro" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dark_mode</span>
+          </button>
+          <a href="../modelos/Modelos.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-container dark:hover:bg-dark-primary-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Novo procedimento</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- LINHA 2: Navegação principal -->
+    <nav aria-label="Navegação principal" class="bg-light-surface-container-low dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-lg">
+      <div class="max-w-[1392px] mx-auto flex items-center gap-gutter-xs overflow-x-auto">
+        <a href="../visao-geral/VisaoGeral.html" class="inline-flex items-center min-h-[44px] px-gutter-md border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Visão geral</span>
+        </a>
+        <a href="../biblioteca/Biblioteca.html" class="inline-flex items-center min-h-[44px] px-gutter-md border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Biblioteca</span>
+        </a>
+        <a href="../modelos/Modelos.html" class="inline-flex items-center min-h-[44px] px-gutter-md border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Modelos</span>
+        </a>
+        <a href="../editor-checklist/EditorChecklist.html" aria-current="page" class="inline-flex items-center min-h-[44px] px-gutter-md border-b-2 border-light-primary dark:border-dark-primary text-light-primary dark:text-dark-primary whitespace-nowrap">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Editor</span>
+        </a>
+        <a href="../revisoes/Revisoes.html" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Revisões</span>
+          <span class="inline-flex items-center justify-center min-w-[20px] h-[20px] px-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container tabular-nums">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">2</span>
+          </span>
+        </a>
+        <a href="../importacoes/Importacoes.html" class="inline-flex items-center min-h-[44px] px-gutter-md border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Importações</span>
+        </a>
+        <a href="../configuracoes/Configuracoes.html" class="inline-flex items-center min-h-[44px] px-gutter-md border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Configurações</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- LINHA 3: Editor em blocos com índice lateral e preview -->
+    <main class="flex-1 px-gutter-lg py-gutter-lg">
+      <div class="max-w-[1392px] mx-auto flex flex-col gap-gutter-md">
+
+        <!-- Alerta de alterações não salvas -->
+        <div id="unsaved-alert" hidden role="alert" class="flex flex-wrap items-center justify-between gap-gutter-md p-gutter-md rounded-lg border border-light-warning dark:border-dark-warning bg-light-warning-container dark:bg-dark-warning-container text-light-on-warning-container dark:text-dark-on-warning-container">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">edit_notifications</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">
+              <strong>Alterações não salvas:</strong> existem edições locais pendentes neste documento.
+            </span>
+          </div>
+          <button id="quick-save-btn" type="button" class="min-h-[44px] px-gutter-md rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
+            <span data-design-text-token="label-lg">Salvar rascunho agora</span>
+          </button>
+        </div>
+
+        <!-- Alerta de conflito de versão -->
+        <div id="conflict-alert" hidden role="alert" class="flex flex-wrap items-center justify-between gap-gutter-md p-gutter-md rounded-lg border border-light-error dark:border-dark-error bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container">
+          <div class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] shrink-0 mt-gutter-xs" aria-hidden="true">sync_problem</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">
+              <strong>Conflito de versão detectado:</strong> uma revisão mais recente (<span class="font-mono">v1.2-local</span>) foi gravada em outra aba. Escolha qual cópia manter antes de publicar.
+            </span>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button id="keep-mine-btn" type="button" class="min-h-[44px] px-gutter-md rounded border border-light-outline dark:border-dark-outline bg-light-surface-container-lowest dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">
+              <span data-design-text-token="label-lg">Manter minha cópia</span>
+            </button>
+            <button id="load-newer-btn" type="button" class="min-h-[44px] px-gutter-md rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">
+              <span data-design-text-token="label-lg">Carregar v1.2-local</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Barra de contexto do editor -->
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-md">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <span id="ed-doc-id" data-design-text-token="mono-md" class="font-mono text-mono-md px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container dark:bg-dark-surface-container tabular-nums">CHK-MNT-019</span>
+            <span id="ed-doc-ver" data-design-text-token="mono-md" class="font-mono text-mono-md px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container dark:bg-dark-surface-container tabular-nums">v1.1-rev</span>
+            <span id="ed-status-badge" data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-warning-container dark:bg-dark-warning-container text-light-on-warning-container dark:text-dark-on-warning-container">
+              <span id="ed-status-icon" class="material-symbols-outlined text-[14px]" aria-hidden="true">pending_actions</span>
+              <span id="ed-status-text" data-design-text-token="label-sm" class="font-label text-label-sm">Em revisão</span>
+            </span>
+            <span id="save-indicator" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Salvo localmente · Atualizado 19/12/2026</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button id="toggle-doc-type-btn" type="button" class="min-h-[44px] px-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-lg">
+              <span data-design-text-token="label-lg">Alternar: Ficha de Equipamento</span>
+            </button>
+            <button id="sim-conflict-btn" type="button" class="min-h-[44px] px-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-lg">
+              <span data-design-text-token="label-lg">Simular conflito</span>
+            </button>
+            <button id="open-export-btn" type="button" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-lg">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              <span data-design-text-token="label-lg">Exportar</span>
+            </button>
+            <button id="save-draft-btn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="min-h-[44px] px-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-lg">
+              <span data-design-text-token="label-lg">Salvar rascunho</span>
+            </button>
+            <button id="publish-btn" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="min-h-[44px] px-gutter-lg rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-container dark:hover:bg-dark-primary-container font-label text-label-lg">
+              <span data-design-text-token="label-lg">Publicar localmente</span>
+            </button>
+            <button id="revert-btn" type="button" hidden class="min-h-[44px] px-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-lg">
+              <span data-design-text-token="label-lg">Reverter para rascunho</span>
+            </button>
+            <button id="archive-btn" type="button" class="min-h-[44px] px-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-lg">
+              <span data-design-text-token="label-lg">Arquivar</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <!-- Índice lateral de blocos -->
+          <aside aria-label="Índice de blocos" class="lg:col-span-3 rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-md flex flex-col gap-gutter-sm">
+            <h2 data-design-text-token="title-md" class="font-title text-title-md">Estrutura de blocos</h2>
+            <nav class="flex flex-col gap-gutter-xs">
+              <a href="#bloco-meta" class="min-h-[44px] px-gutter-sm rounded flex items-center gap-gutter-sm bg-light-surface-container-low dark:bg-dark-surface-container text-light-primary dark:text-dark-primary font-label text-label-lg">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">badge</span>
+                <span data-design-text-token="label-lg">1. Metadados e ID</span>
+              </a>
+              <a href="#bloco-risco" class="min-h-[44px] px-gutter-sm rounded flex items-center gap-gutter-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-body text-body-md">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">warning</span>
+                <span data-design-text-token="body-md">2. Segurança e Pré-requisitos</span>
+              </a>
+              <a href="#bloco-etapas" class="min-h-[44px] px-gutter-sm rounded flex items-center gap-gutter-sm text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container font-body text-body-md">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">checklist</span>
+                <span id="nav-steps-label" data-design-text-token="body-md">3. Itens de Verificação</span>
+              </a>
+            </nav>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+              Dica de teclado: use Alt + Seta para cima/baixo ou os botões Subir/Descer para reordenar blocos.
+            </p>
+          </aside>
+
+          <!-- Área central: Blocos vs Pré-visualização -->
+          <section class="lg:col-span-9 flex flex-col gap-gutter-md">
+            <!-- COMPONENT: tabs-horizontal -->
+            <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+              <div role="tablist" aria-label="Modos do editor" class="flex items-center gap-gutter-md border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <button role="tab" id="tab-blocos" aria-selected="true" aria-controls="panel-blocos" tabindex="0" class="editor-tab min-h-[44px] px-gutter-sm border-b-2 border-light-primary dark:border-dark-primary text-light-primary dark:text-dark-primary font-label text-label-lg">
+                  <span data-design-text-token="label-lg">Editor em blocos</span>
+                </button>
+                <button role="tab" id="tab-preview" aria-selected="false" aria-controls="panel-preview" tabindex="-1" class="editor-tab min-h-[44px] px-gutter-sm border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg">
+                  <span data-design-text-token="label-lg">Pré-visualização de leitura</span>
+                </button>
+              </div>
+
+              <!-- Painel 1: Editor em blocos -->
+              <div role="tabpanel" id="panel-blocos" aria-labelledby="tab-blocos" tabindex="0" class="pt-gutter-md flex flex-col gap-gutter-md">
+                <!-- Bloco 1: Metadados -->
+                <div id="bloco-meta" class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+                  <div class="flex items-center justify-between">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase">Bloco: Identificação</span>
+                    <span id="ed-template-origin" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Modelo: MOD-CHK-02</span>
+                  </div>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                    <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Título do procedimento</span>
+                      <input id="ed-title-input" type="text" value="Checklist de Manutenção: Torno CNC Romi GL-240" class="ed-field min-h-[44px] px-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface font-body text-body-md">
+                    </label>
+                    <label class="flex flex-col gap-gutter-xs">
+                      <span data-design-text-token="label-sm" class="font-label text-label-sm">Responsável declarado</span>
+                      <input id="ed-author-input" type="text" value="Marina Silva — Analista de Processos" class="ed-field min-h-[44px] px-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface font-body text-body-md">
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Bloco 2: Segurança -->
+                <div id="bloco-risco" class="rounded-lg border border-light-warning dark:border-dark-warning bg-light-warning-container dark:bg-dark-warning-container text-light-on-warning-container dark:text-dark-on-warning-container p-gutter-lg flex flex-col gap-gutter-sm">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">warning</span>
+                    <span data-design-text-token="title-md" class="font-title text-title-md">Bloco de Segurança (Revisão técnica obrigatória)</span>
+                  </div>
+                  <p id="ed-safety-text" data-design-text-token="body-md" class="font-body text-body-md">
+                    Acionar parada de emergência e verificar pressão hidráulica zero antes de abrir a porta de proteção do cabeçote. Conteúdo não gerado por IA; requer validação de responsável técnico qualificado.
+                  </p>
+                </div>
+
+                <!-- Bloco 3: Etapas / Itens com reordenação por teclado -->
+                <div id="bloco-etapas" class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+                  <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                    <span id="ed-steps-heading" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary uppercase">Bloco: Itens de Verificação</span>
+                    <button id="add-step-btn" type="button" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-lg">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                      <span data-design-text-token="label-lg">Adicionar etapa</span>
+                    </button>
+                  </div>
+
+                  <div id="reorder-live" class="sr-only" aria-live="polite"></div>
+
+                  <div id="steps-list" class="flex flex-col gap-gutter-sm">
+                    <div class="step-item p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-md" tabindex="0">
+                      <div class="flex items-center gap-gutter-md flex-1 min-w-[240px]">
+                        <input type="checkbox" checked aria-label="Item 1 verificado" class="ed-field rounded border-light-outline text-light-primary shrink-0">
+                        <div class="flex-1 flex flex-col gap-gutter-xs">
+                          <span data-design-text-token="title-md" class="step-title font-title text-title-md">1. Conferir nível do fluido refrigerante solúvel (mín. 80%)</span>
+                          <span data-design-text-token="body-md" class="step-meta font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Pré-requisito: refratômetro calibrado · Referência: Manual Romi cap. 4</span>
+                        </div>
+                      </div>
+                      <div class="flex items-center gap-gutter-xs">
+                        <button type="button" class="move-up-btn min-h-[44px] px-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-sm" aria-label="Mover etapa 1 para cima">Subir</button>
+                        <button type="button" class="move-down-btn min-h-[44px] px-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-sm" aria-label="Mover etapa 1 para baixo">Descer</button>
+                      </div>
+                    </div>
+
+                    <div class="step-item p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-md" tabindex="0">
+                      <div class="flex items-center gap-gutter-md flex-1 min-w-[240px]">
+                        <input type="checkbox" aria-label="Item 2 verificado" class="ed-field rounded border-light-outline text-light-primary shrink-0">
+                        <div class="flex-1 flex flex-col gap-gutter-xs">
+                          <span data-design-text-token="title-md" class="step-title font-title text-title-md">2. Testar intertravamento da porta frontal e botão de emergência</span>
+                          <span data-design-text-token="body-md" class="step-meta font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Risco: partida acidental · Critério: eixo-árvore deve travar imediatamente</span>
+                        </div>
+                      </div>
+                      <div class="flex items-center gap-gutter-xs">
+                        <button type="button" class="move-up-btn min-h-[44px] px-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-sm" aria-label="Mover etapa 2 para cima">Subir</button>
+                        <button type="button" class="move-down-btn min-h-[44px] px-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-sm" aria-label="Mover etapa 2 para baixo">Descer</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Painel 2: Pré-visualização -->
+              <div role="tabpanel" id="panel-preview" aria-labelledby="tab-preview" tabindex="0" hidden class="pt-gutter-md">
+                <div class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+                  <h2 id="preview-title" data-design-text-token="headline-md" class="font-headline text-headline-md">Checklist de Manutenção: Torno CNC Romi GL-240 (v1.1-rev)</h2>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+                    Pré-visualização fiel para impressão em PDF, exportação DOCX ou leitura em tablet na linha de produção.
+                  </p>
+                  <ol id="preview-list" class="list-decimal pl-gutter-lg flex flex-col gap-gutter-sm">
+                    <li data-design-text-token="body-lg" class="font-body text-body-lg">Conferir nível do fluido refrigerante solúvel (mín. 80%).</li>
+                    <li data-design-text-token="body-lg" class="font-body text-body-lg">Testar intertravamento da porta frontal e botão de emergência.</li>
+                  </ol>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- Modal de Exportação -->
+    <div id="export-modal" hidden role="dialog" aria-modal="true" aria-labelledby="export-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-slate-ink/60">
+      <div class="w-full max-w-md rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="export-title" data-design-text-token="title-lg" class="font-headline text-title-lg">Exportar documento</h2>
+          <button id="close-export-btn" type="button" aria-label="Fechar janela de exportação" class="w-[44px] h-[44px] rounded flex items-center justify-center hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <button type="button" data-format="DOCX" class="export-opt min-h-[44px] px-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between hover:border-light-primary">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Documento Word (.docx)</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary dark:text-dark-primary">DOCX</span>
+          </button>
+          <button type="button" data-format="PDF" class="export-opt min-h-[44px] px-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between hover:border-light-primary">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Documento Portátil (.pdf)</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary dark:text-dark-primary">PDF</span>
+          </button>
+          <button type="button" data-format="Markdown" class="export-opt min-h-[44px] px-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between hover:border-light-primary">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Texto Estruturado (.md)</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary dark:text-dark-primary">MD</span>
+          </button>
+        </div>
+        <div id="export-feedback" hidden role="status" class="p-gutter-sm rounded bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container font-body text-body-md"></div>
+      </div>
+    </div>
+
+    <!-- Toast de feedback -->
+    <div id="editor-toast" hidden role="status" class="fixed bottom-gutter-lg right-gutter-lg z-50 p-gutter-md rounded-lg border border-light-success dark:border-dark-success bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container flex items-center gap-gutter-sm">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+      <span id="editor-toast-msg" data-design-text-token="body-md" class="font-body text-body-md">Rascunho salvo localmente.</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var html = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          html.classList.toggle('dark');
+          var icon = themeBtn.querySelector('.material-symbols-outlined');
+          if (icon) icon.textContent = html.classList.contains('dark') ? 'light_mode' : 'dark_mode';
+        });
+      }
+
+      var tabBlocos = document.getElementById('tab-blocos');
+      var tabPreview = document.getElementById('tab-preview');
+      var panelBlocos = document.getElementById('panel-blocos');
+      var panelPreview = document.getElementById('panel-preview');
+
+      function selectTab(isPreview) {
+        tabBlocos.setAttribute('aria-selected', String(!isPreview));
+        tabPreview.setAttribute('aria-selected', String(isPreview));
+        panelBlocos.hidden = isPreview;
+        panelPreview.hidden = !isPreview;
+        tabBlocos.className = 'editor-tab min-h-[44px] px-gutter-sm border-b-2 font-label text-label-lg ' + (!isPreview ? 'border-light-primary dark:border-dark-primary text-light-primary dark:text-dark-primary' : 'border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant');
+        tabPreview.className = 'editor-tab min-h-[44px] px-gutter-sm border-b-2 font-label text-label-lg ' + (isPreview ? 'border-light-primary dark:border-dark-primary text-light-primary dark:text-dark-primary' : 'border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant');
+      }
+
+      if (tabBlocos && tabPreview) {
+        tabBlocos.addEventListener('click', function () { selectTab(false); });
+        tabPreview.addEventListener('click', function () { selectTab(true); });
+      }
+
+      var toast = document.getElementById('editor-toast');
+      var toastMsg = document.getElementById('editor-toast-msg');
+      function showToast(msg) {
+        if (!toast || !toastMsg) return;
+        toastMsg.textContent = msg;
+        toast.hidden = false;
+        setTimeout(function () { toast.hidden = true; }, 3200);
+      }
+
+      var unsavedAlert = document.getElementById('unsaved-alert');
+      var saveIndicator = document.getElementById('save-indicator');
+      var isDirty = false;
+      function markDirty() {
+        isDirty = true;
+        if (unsavedAlert) unsavedAlert.hidden = false;
+        if (saveIndicator) saveIndicator.textContent = 'Alterações não salvas';
+      }
+      function markSaved() {
+        isDirty = false;
+        if (unsavedAlert) unsavedAlert.hidden = true;
+        if (saveIndicator) saveIndicator.textContent = 'Salvo localmente agora';
+      }
+      document.querySelectorAll('.ed-field').forEach(function (el) {
+        el.addEventListener('input', markDirty);
+        el.addEventListener('change', markDirty);
+      });
+
+      var conflictAlert = document.getElementById('conflict-alert');
+      var simConflictBtn = document.getElementById('sim-conflict-btn');
+      var keepMineBtn = document.getElementById('keep-mine-btn');
+      var loadNewerBtn = document.getElementById('load-newer-btn');
+      if (simConflictBtn && conflictAlert) simConflictBtn.addEventListener('click', function () { conflictAlert.hidden = false; });
+      if (keepMineBtn && conflictAlert) keepMineBtn.addEventListener('click', function () { conflictAlert.hidden = true; showToast('Cópia local mantida para revisão.'); });
+      if (loadNewerBtn && conflictAlert) loadNewerBtn.addEventListener('click', function () { conflictAlert.hidden = true; markSaved(); showToast('Versão v1.2-local carregada.'); });
+
+      var stepsList = document.getElementById('steps-list');
+      var reorderLive = document.getElementById('reorder-live');
+      function moveStep(item, dir) {
+        if (!stepsList || !item) return;
+        if (dir === -1 && item.previousElementSibling) {
+          stepsList.insertBefore(item, item.previousElementSibling);
+          if (reorderLive) reorderLive.textContent = 'Bloco movido para cima.';
+          markDirty();
+          item.focus();
+        } else if (dir === 1 && item.nextElementSibling) {
+          stepsList.insertBefore(item.nextElementSibling, item);
+          if (reorderLive) reorderLive.textContent = 'Bloco movido para baixo.';
+          markDirty();
+          item.focus();
+        }
+      }
+      if (stepsList) {
+        stepsList.addEventListener('click', function (e) {
+          var up = e.target.closest('.move-up-btn');
+          var down = e.target.closest('.move-down-btn');
+          if (up) moveStep(up.closest('.step-item'), -1);
+          if (down) moveStep(down.closest('.step-item'), 1);
+        });
+        stepsList.addEventListener('keydown', function (e) {
+          var item = e.target.closest('.step-item');
+          if (!item || !e.altKey) return;
+          if (e.key === 'ArrowUp') { e.preventDefault(); moveStep(item, -1); }
+          if (e.key === 'ArrowDown') { e.preventDefault(); moveStep(item, 1); }
+        });
+      }
+
+      var addStepBtn = document.getElementById('add-step-btn');
+      if (addStepBtn && stepsList) {
+        addStepBtn.addEventListener('click', function () {
+          var idx = stepsList.querySelectorAll('.step-item').length + 1;
+          var div = document.createElement('div');
+          div.className = 'step-item p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-md';
+          div.tabIndex = 0;
+          div.innerHTML = '<div class="flex items-center gap-gutter-md flex-1 min-w-[240px]">' +
+            '<input type="checkbox" aria-label="Item ' + idx + ' verificado" class="ed-field rounded border-light-outline text-light-primary shrink-0">' +
+            '<div class="flex-1 flex flex-col gap-gutter-xs"><span class="step-title font-title text-title-md">' + idx + '. Nova etapa adicionada</span><span class="step-meta font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Preencher pré-requisito e critério técnico</span></div></div>' +
+            '<div class="flex items-center gap-gutter-xs"><button type="button" class="move-up-btn min-h-[44px] px-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm">Subir</button>' +
+            '<button type="button" class="move-down-btn min-h-[44px] px-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm">Descer</button></div>';
+          stepsList.appendChild(div);
+          markDirty();
+        });
+      }
+
+      var statusBadge = document.getElementById('ed-status-badge');
+      var statusIcon = document.getElementById('ed-status-icon');
+      var statusText = document.getElementById('ed-status-text');
+      var pubBtn = document.getElementById('publish-btn');
+      var revertBtn = document.getElementById('revert-btn');
+      var archiveBtn = document.getElementById('archive-btn');
+      var saveBtn = document.getElementById('save-draft-btn');
+      var quickSaveBtn = document.getElementById('quick-save-btn');
+
+      function setStatus(status) {
+        if (!statusBadge || !statusIcon || !statusText) return;
+        statusText.textContent = status;
+        if (status === 'Publicado') {
+          statusIcon.textContent = 'verified';
+          statusBadge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container';
+          if (pubBtn) pubBtn.hidden = true;
+          if (revertBtn) revertBtn.hidden = false;
+        } else if (status === 'Arquivado') {
+          statusIcon.textContent = 'inventory_2';
+          statusBadge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container';
+          if (pubBtn) pubBtn.hidden = false;
+          if (revertBtn) revertBtn.hidden = false;
+        } else {
+          statusIcon.textContent = status === 'Em revisão' ? 'pending_actions' : 'edit_note';
+          statusBadge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-warning-container dark:bg-dark-warning-container text-light-on-warning-container dark:text-dark-on-warning-container';
+          if (pubBtn) pubBtn.hidden = false;
+          if (revertBtn) revertBtn.hidden = true;
+        }
+      }
+
+      if (saveBtn) saveBtn.addEventListener('click', function () { markSaved(); showToast('Rascunho salvo localmente.'); });
+      if (quickSaveBtn) quickSaveBtn.addEventListener('click', function () { markSaved(); showToast('Rascunho salvo localmente.'); });
+      if (pubBtn) pubBtn.addEventListener('click', function () { markSaved(); setStatus('Publicado'); showToast('Publicado localmente (reversível, sem envio externo).'); });
+      if (revertBtn) revertBtn.addEventListener('click', function () { setStatus('Rascunho'); showToast('Revertido localmente para Rascunho.'); });
+      if (archiveBtn) archiveBtn.addEventListener('click', function () { setStatus('Arquivado'); showToast('Documento marcado como Arquivado.'); });
+
+      var isFichaMode = new URLSearchParams(window.location.search).get('doc') === 'PROC-EQP-042' || new URLSearchParams(window.location.search).get('template') === 'MOD-EQP-01';
+      var toggleTypeBtn = document.getElementById('toggle-doc-type-btn');
+      function applyDocMode(ficha) {
+        isFichaMode = ficha;
+        var elId = document.getElementById('ed-doc-id');
+        var elOrigin = document.getElementById('ed-template-origin');
+        var elTitle = document.getElementById('ed-title-input');
+        var elAuthor = document.getElementById('ed-author-input');
+        var elNavLabel = document.getElementById('nav-steps-label');
+        var elHeading = document.getElementById('ed-steps-heading');
+        if (ficha) {
+          if (elId) elId.textContent = 'PROC-EQP-042';
+          if (elOrigin) elOrigin.textContent = 'Modelo: MOD-EQP-01';
+          if (elTitle) elTitle.value = 'Ficha de Equipamento: Compressor Parafuso GA-37';
+          if (elAuthor) elAuthor.value = 'Carlos Mendes — Manutenção';
+          if (elNavLabel) elNavLabel.textContent = '3. Parâmetros e Inspeção';
+          if (elHeading) elHeading.textContent = 'Bloco: Parâmetros e Etapas da Ficha';
+          if (toggleTypeBtn) toggleTypeBtn.querySelector('span').textContent = 'Alternar: Checklist';
+        } else {
+          if (elId) elId.textContent = 'CHK-MNT-019';
+          if (elOrigin) elOrigin.textContent = 'Modelo: MOD-CHK-02';
+          if (elTitle) elTitle.value = 'Checklist de Manutenção: Torno CNC Romi GL-240';
+          if (elAuthor) elAuthor.value = 'Marina Silva — Analista de Processos';
+          if (elNavLabel) elNavLabel.textContent = '3. Itens de Verificação';
+          if (elHeading) elHeading.textContent = 'Bloco: Itens de Verificação';
+          if (toggleTypeBtn) toggleTypeBtn.querySelector('span').textContent = 'Alternar: Ficha de Equipamento';
+        }
+      }
+      applyDocMode(isFichaMode);
+      if (toggleTypeBtn) toggleTypeBtn.addEventListener('click', function () { applyDocMode(!isFichaMode); showToast('Modo do editor alternado.'); });
+
+      var modal = document.getElementById('export-modal');
+      var openExport = document.getElementById('open-export-btn');
+      var closeExport = document.getElementById('close-export-btn');
+      var exportFeedback = document.getElementById('export-feedback');
+      if (openExport && modal) openExport.addEventListener('click', function () { modal.hidden = false; });
+      if (closeExport && modal) closeExport.addEventListener('click', function () { modal.hidden = true; if (exportFeedback) exportFeedback.hidden = true; });
+      document.querySelectorAll('.export-opt').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (exportFeedback) {
+            exportFeedback.textContent = 'Pacote ' + btn.getAttribute('data-format') + ' gerado localmente.';
+            exportFeedback.hidden = false;
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

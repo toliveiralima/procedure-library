@@ -1,0 +1,13 @@
+{
+  "id": "/",
+  "name": "Procedure Library",
+  "short_name": "ProcedureLib",
+  "description": "Biblioteca local-first de procedimentos técnicos, fichas de equipamento e checklists de manutenção com operação offline em IndexedDB.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#004AC6",
+  "background_color": "#F7F8FA",
+  "icons": []
+}

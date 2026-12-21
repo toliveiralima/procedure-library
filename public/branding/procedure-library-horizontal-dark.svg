@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 64" width="320" height="64" role="img" aria-label="Procedure Library - versão horizontal escura (candidata)">
+  <title>Procedure Library — Horizontal escura (aguardando aprovação)</title>
+  <rect x="18" y="10" width="30" height="38" rx="4.5" fill="#1E293B" stroke="#78A9FF" stroke-width="2.5"/>
+  <rect x="12" y="16" width="30" height="38" rx="4.5" fill="#0A0A0A" stroke="#78A9FF" stroke-width="3"/>
+  <rect x="19" y="26" width="16" height="3" rx="1.5" fill="#78A9FF"/>
+  <rect x="19" y="34" width="12" height="3" rx="1.5" fill="#78A9FF" opacity="0.72"/>
+  <rect x="19" y="42" width="16" height="3" rx="1.5" fill="#78A9FF" opacity="0.45"/>
+  <text x="64" y="33" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="22" font-weight="700" fill="#EDEDED" letter-spacing="-0.3">Procedure Library</text>
+  <text x="64" y="49" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11" font-weight="500" fill="#A1A1A1" letter-spacing="0.4">ACERVO TÉCNICO LOCAL-FIRST</text>
+</svg>

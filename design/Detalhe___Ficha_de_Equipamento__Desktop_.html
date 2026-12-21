@@ -1,0 +1,672 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detalhe: PROC-EQP-042 — Procedure Library</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f534b3ad2e595f76===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'royal-blue': '#2563EB',
+        'indigo-accent': '#4338CA',
+        'deep-indigo': '#1E1B4B',
+        'indigo-tint': '#EEF2FF',
+        'slate-ink': '#0F172A',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#4E45D5',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E3DFFF',
+        'light-on-secondary-container': '#1F00A4',
+        'light-tertiary': '#1E1B4B',
+        'light-on-tertiary': '#FFFFFF',
+        'light-surface': '#F8F9FF',
+        'light-surface-dim': '#CBDBF5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF4FF',
+        'light-surface-container': '#E5EEFF',
+        'light-surface-container-high': '#DCE9FF',
+        'light-surface-container-highest': '#D3E4FE',
+        'light-on-surface': '#0F172A',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C6D7',
+        'light-error': '#BF0715',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000B',
+        'light-warning': '#9B4500',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FFDBCA',
+        'light-on-warning-container': '#331200',
+        'light-success': '#006D30',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#95F8A7',
+        'light-on-success-container': '#00210A',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#C3C0FF',
+        'dark-on-secondary': '#1F00A4',
+        'dark-secondary-container': '#3A2DC2',
+        'dark-on-secondary-container': '#E3DFFF',
+        'dark-tertiary': '#C4C1FB',
+        'dark-on-tertiary': '#2D2A5B',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434655',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000B',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-warning': '#FFB68E',
+        'dark-on-warning': '#532200',
+        'dark-warning-container': '#763300',
+        'dark-on-warning-container': '#FFDBCA',
+        'dark-success': '#79DB8D',
+        'dark-on-success': '#003916',
+        'dark-success-container': '#005323',
+        'dark-on-success-container': '#95F8A7',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- LINHA 1: Cabeçalho superior -->
+    <header class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-lg py-gutter-sm">
+      <div class="max-w-[1392px] mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <div class="w-[36px] h-[36px] rounded border border-dashed border-light-outline dark:border-dark-outline bg-light-surface-container-low dark:bg-dark-surface-container shrink-0" role="img" aria-label="Espaço reservado para logotipo SVG oficial" title="Espaço reservado para logotipo SVG oficial"></div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface leading-tight">Procedure Library</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Acervo Técnico Local</span>
+          </div>
+        </div>
+
+        <div class="flex-1 min-w-[240px] max-w-xl">
+          <label data-component-id="input-field-search" data-component-type="input-field" data-component-variant="search" class="flex flex-col">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm sr-only">Buscar na biblioteca</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-gutter-md pointer-events-none" aria-hidden="true">search</span>
+              <input type="search" placeholder="Buscar por código, equipamento ou etapa..." class="w-full min-h-[44px] pl-[44px] pr-gutter-md py-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body text-body-md">
+            </div>
+          </label>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">cloud_off</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Local</span>
+          </span>
+          <button type="button" aria-label="Idioma atual: Português (BR)" class="inline-flex items-center justify-center min-h-[44px] px-gutter-sm rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low">
+            <span data-design-text-token="label-sm" class="font-mono text-label-sm">PT-BR</span>
+          </button>
+          <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Alternar tema claro e escuro" class="inline-flex items-center justify-center w-[44px] h-[44px] rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dark_mode</span>
+          </button>
+          <a href="../modelos/Modelos.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-container dark:hover:bg-dark-primary-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Novo procedimento</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- LINHA 2: Navegação principal -->
+    <nav aria-label="Navegação principal" class="bg-light-surface-container-low dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-lg">
+      <div class="max-w-[1392px] mx-auto flex items-center gap-gutter-xs overflow-x-auto">
+        <a href="../visao-geral/VisaoGeral.html" class="inline-flex items-center min-h-[44px] px-gutter-md border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Visão geral</span>
+        </a>
+        <a href="../biblioteca/Biblioteca.html" aria-current="page" class="inline-flex items-center min-h-[44px] px-gutter-md border-b-2 border-light-primary dark:border-dark-primary text-light-primary dark:text-dark-primary whitespace-nowrap">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Biblioteca</span>
+        </a>
+        <a href="../modelos/Modelos.html" class="inline-flex items-center min-h-[44px] px-gutter-md border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Modelos</span>
+        </a>
+        <a href="../editor-checklist/EditorChecklist.html" class="inline-flex items-center min-h-[44px] px-gutter-md border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Editor</span>
+        </a>
+        <a href="../revisoes/Revisoes.html" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Revisões</span>
+          <span class="inline-flex items-center justify-center min-w-[20px] h-[20px] px-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container tabular-nums">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">2</span>
+          </span>
+        </a>
+        <a href="../importacoes/Importacoes.html" class="inline-flex items-center min-h-[44px] px-gutter-md border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Importações</span>
+        </a>
+        <a href="../configuracoes/Configuracoes.html" class="inline-flex items-center min-h-[44px] px-gutter-md border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Configurações</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- LINHA 3: Leitura da Ficha de Equipamento + Índice lateral -->
+    <main class="flex-1 px-gutter-lg py-gutter-lg">
+      <div class="max-w-[1392px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Conteúdo principal da ficha -->
+        <article class="lg:col-span-9 flex flex-col gap-gutter-lg">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+            <a href="../biblioteca/Biblioteca.html" class="inline-flex items-center gap-gutter-xs min-h-[44px] text-light-primary dark:text-dark-primary hover:underline">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Voltar para Biblioteca</span>
+            </a>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button id="open-export-btn" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-gutter-sm min-h-[44px] px-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Exportar (MD / PDF / DOCX)</span>
+              </button>
+              <button id="revert-draft-btn" type="button" class="inline-flex items-center gap-gutter-sm min-h-[44px] px-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">undo</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Reverter para rascunho</span>
+              </button>
+              <a id="create-revision-link" href="../editor-checklist/EditorChecklist.html?doc=PROC-EQP-042&amp;newrev=1" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-sm min-h-[44px] px-gutter-lg rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-container dark:hover:bg-dark-primary-container">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">call_split</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Criar nova revisão</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Cabeçalho do documento -->
+          <header class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span id="doc-id" data-design-text-token="mono-md" class="font-mono text-mono-md px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface tabular-nums">PROC-EQP-042</span>
+              <span id="doc-version" data-design-text-token="mono-md" class="font-mono text-mono-md px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface tabular-nums">v1.0</span>
+              <span id="doc-status-badge" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container">
+                <span id="doc-status-icon" class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                <span id="doc-status-text" data-design-text-token="label-sm" class="font-label text-label-sm">Publicado</span>
+              </span>
+            </div>
+
+            <h1 id="doc-title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-balance">
+              Ficha de Equipamento: Compressor Parafuso Atlas Copco GA-37
+            </h1>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <div>
+                <span data-design-text-token="label-sm" class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Responsável declarado</span>
+                <span id="doc-author" data-design-text-token="body-md" class="font-body text-body-md">Carlos Mendes (Manutenção)</span>
+              </div>
+              <div>
+                <span data-design-text-token="label-sm" class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Atualização</span>
+                <span id="doc-date" data-design-text-token="body-md" class="font-body text-body-md tabular-nums">18/12/2026</span>
+              </div>
+              <div>
+                <span data-design-text-token="label-sm" class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Modelo de origem</span>
+                <span id="doc-origin" data-design-text-token="mono-md" class="font-mono text-mono-md">MOD-EQP-01</span>
+              </div>
+            </div>
+          </header>
+
+          <!-- Banner de imutabilidade -->
+          <div id="immutability-banner" role="alert" data-component-id="alert-info" data-component-type="alert" data-component-variant="info" class="flex items-start gap-gutter-md p-gutter-md rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary shrink-0 mt-gutter-xs" aria-hidden="true">lock</span>
+            <span id="immutability-text" data-design-text-token="body-md" class="font-body text-body-md">
+              A versão publicada <strong>v1.0</strong> é imutável no aplicativo. Qualquer alteração gera uma nova revisão em rascunho preservando a integridade do histórico.
+            </span>
+          </div>
+
+          <!-- Aviso obrigatório de segurança e revisão técnica -->
+          <div role="alert" data-component-id="alert-warning" data-component-type="alert" data-component-variant="warning" class="flex items-start gap-gutter-md p-gutter-md rounded-lg border border-light-warning dark:border-dark-warning bg-light-warning-container dark:bg-dark-warning-container text-light-on-warning-container dark:text-dark-on-warning-container">
+            <span class="material-symbols-outlined text-[20px] shrink-0 mt-gutter-xs" aria-hidden="true">warning</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md">
+              <strong>Aviso de demonstração:</strong> Dados fictícios para avaliação de interface. Todo procedimento com energia elétrica, ar comprimido ou bloqueio (LOTO) deve ser validado por responsável técnico qualificado.
+            </span>
+          </div>
+
+          <!-- Seção 1: Dados Nominais -->
+          <section id="sec-dados" class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 id="sec-dados-title" data-design-text-token="headline-md" class="font-headline text-headline-md">1. Identificação e Parâmetros Nominais</h2>
+            <div id="sec-dados-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+              <div class="p-gutter-md rounded bg-light-surface-container-low dark:bg-dark-surface-container">
+                <span data-design-text-token="label-sm" class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Tag do ativo</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md">CMP-UTL-02</span>
+              </div>
+              <div class="p-gutter-md rounded bg-light-surface-container-low dark:bg-dark-surface-container">
+                <span data-design-text-token="label-sm" class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Pressão de trabalho</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">7,5 bar (máx. 8,5)</span>
+              </div>
+              <div class="p-gutter-md rounded bg-light-surface-container-low dark:bg-dark-surface-container">
+                <span data-design-text-token="label-sm" class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Potência nominal</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">37 kW · 380V</span>
+              </div>
+              <div class="p-gutter-md rounded bg-light-surface-container-low dark:bg-dark-surface-container">
+                <span data-design-text-token="label-sm" class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Localização</span>
+                <span data-design-text-token="body-md" class="font-body text-body-md">Casa de Utilidades B</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Seção 2: Pré-requisitos e EPIs -->
+          <section id="sec-epis" class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md">2. Pré-requisitos, Riscos e EPIs</h2>
+            <ul id="sec-epis-list" class="list-disc pl-gutter-lg flex flex-col gap-gutter-xs max-w-prose">
+              <li data-design-text-token="body-lg" class="font-body text-body-lg"><strong>EPIs obrigatórios:</strong> Protetor auricular (nível 82 dB), óculos de proteção e calçado de segurança.</li>
+              <li data-design-text-token="body-lg" class="font-body text-body-lg"><strong>Riscos mapeados:</strong> Ruído contínuo, superfície quente (&gt; 85 °C no separador de óleo) e energia pneumática residual.</li>
+              <li data-design-text-token="body-lg" class="font-body text-body-lg"><strong>Referência:</strong> Manual do fabricante GA-37 e procedimento <span class="font-mono text-mono-md">PROC-SEG-007</span> (LOTO).</li>
+            </ul>
+          </section>
+
+          <!-- Seção 3: Etapas de Inspeção -->
+          <section id="sec-etapas" class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 id="sec-etapas-title" data-design-text-token="headline-md" class="font-headline text-headline-md">3. Etapas de Inspeção e Operação</h2>
+            <ol id="sec-etapas-list" class="flex flex-col gap-gutter-md">
+              <li class="p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md">Etapa 1 — Verificar painel Elektronikon e temperatura do elemento</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose">
+                  Confirmar temperatura de descarga entre 72 °C e 95 °C em regime estável. Registrar horas totais e horas em carga.
+                </p>
+              </li>
+              <li class="p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md">Etapa 2 — Inspecionar visor de nível de óleo lubrificante</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose">
+                  Com o compressor parado há 10 minutos, o nível deve permanecer na faixa verde do visor. Nunca abrir o bujão sob pressão.
+                </p>
+              </li>
+              <li class="p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+                <span data-design-text-token="title-md" class="font-title text-title-md">Etapa 3 — Testar drenagem automática de condensado</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose">
+                  Acionar o botão de teste do dreno eletrônico por 3 segundos e confirmar descarga desobstruída para o separador água/óleo.
+                </p>
+              </li>
+            </ol>
+          </section>
+        </article>
+
+        <!-- Índice lateral (Docusaurus TOC) -->
+        <aside aria-label="Índice da página" class="lg:col-span-3 rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-md flex flex-col gap-gutter-sm lg:sticky lg:top-gutter-lg">
+          <h2 data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Nesta ficha</h2>
+          <nav class="flex flex-col gap-gutter-xs">
+            <a href="#sec-dados" class="min-h-[44px] flex items-center px-gutter-sm rounded text-light-primary dark:text-dark-primary bg-light-surface-container-low dark:bg-dark-surface-container font-label text-label-lg">
+              <span data-design-text-token="label-lg">1. Parâmetros Nominais</span>
+            </a>
+            <a href="#sec-epis" class="min-h-[44px] flex items-center px-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-body text-body-md">
+              <span data-design-text-token="body-md">2. Pré-requisitos e EPIs</span>
+            </a>
+            <a href="#sec-etapas" class="min-h-[44px] flex items-center px-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-body text-body-md">
+              <span data-design-text-token="body-md">3. Etapas de Inspeção</span>
+            </a>
+          </nav>
+
+          <div class="pt-gutter-md mt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Histórico local</span>
+            <div class="flex items-center justify-between text-body-md">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md">v1.0</span>
+              <span data-design-text-token="body-md" class="text-light-on-surface-variant dark:text-dark-on-surface-variant">18/12/2026</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              Registro de autoria declarada (sem aprovação autenticada nesta versão local).
+            </p>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Modal de Exportação (MD / PDF / DOCX) -->
+    <div id="export-modal" hidden role="dialog" aria-modal="true" aria-labelledby="export-title" class="fixed inset-0 z-50 flex items-center justify-center p-gutter-md bg-slate-ink/60">
+      <div class="w-full max-w-md rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="export-title" data-design-text-token="title-lg" class="font-headline text-title-lg">Exportar PROC-EQP-042 (v1.0)</h2>
+          <button id="close-export-btn" type="button" aria-label="Fechar janela de exportação" class="w-[44px] h-[44px] rounded flex items-center justify-center hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          Escolha o formato de saída mantendo código estável, versão e aviso de revisão técnica.
+        </p>
+        <div class="flex flex-col gap-gutter-sm">
+          <button type="button" data-format="DOCX" class="export-opt min-h-[44px] px-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between hover:border-light-primary">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Documento Word (.docx)</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary dark:text-dark-primary">DOCX</span>
+          </button>
+          <button type="button" data-format="PDF" class="export-opt min-h-[44px] px-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between hover:border-light-primary">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Documento Portátil (.pdf)</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary dark:text-dark-primary">PDF</span>
+          </button>
+          <button type="button" data-format="Markdown" class="export-opt min-h-[44px] px-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between hover:border-light-primary">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Texto Estruturado (.md)</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary dark:text-dark-primary">MD</span>
+          </button>
+        </div>
+        <div id="export-feedback" hidden role="status" class="p-gutter-sm rounded bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container font-body text-body-md"></div>
+      </div>
+    </div>
+
+    <!-- Toast de feedback -->
+    <div id="revision-toast" hidden role="status" class="fixed bottom-gutter-lg right-gutter-lg z-50 p-gutter-md rounded-lg border border-light-success dark:border-dark-success bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container flex items-center gap-gutter-sm">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+      <span id="toast-msg" data-design-text-token="body-md" class="font-body text-body-md">Alteração registrada localmente.</span>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var html = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          html.classList.toggle('dark');
+          var icon = themeBtn.querySelector('.material-symbols-outlined');
+          if (icon) icon.textContent = html.classList.contains('dark') ? 'light_mode' : 'dark_mode';
+        });
+      }
+
+      var docs = {
+        'PROC-EQP-042': {
+          id: 'PROC-EQP-042',
+          version: 'v1.0',
+          status: 'Publicado',
+          title: 'Ficha de Equipamento: Compressor Parafuso Atlas Copco GA-37',
+          author: 'Carlos Mendes (Manutenção)',
+          date: '18/12/2026',
+          origin: 'MOD-EQP-01',
+          params: [
+            ['Tag do ativo', 'CMP-UTL-02'],
+            ['Pressão de trabalho', '7,5 bar (máx. 8,5)'],
+            ['Potência nominal', '37 kW · 380V'],
+            ['Localização', 'Casa de Utilidades B']
+          ],
+          epis: [
+            '<strong>EPIs obrigatórios:</strong> Protetor auricular (nível 82 dB), óculos de proteção e calçado de segurança.',
+            '<strong>Riscos mapeados:</strong> Ruído contínuo, superfície quente (&gt; 85 °C no separador de óleo) e energia pneumática residual.',
+            '<strong>Referência:</strong> Manual do fabricante GA-37 e procedimento PROC-SEG-007 (LOTO).'
+          ],
+          steps: [
+            ['Etapa 1 — Verificar painel Elektronikon e temperatura do elemento', 'Confirmar temperatura de descarga entre 72 °C e 95 °C em regime estável. Registrar horas totais e horas em carga.'],
+            ['Etapa 2 — Inspecionar visor de nível de óleo lubrificante', 'Com o compressor parado há 10 minutos, o nível deve permanecer na faixa verde do visor. Nunca abrir o bujão sob pressão.'],
+            ['Etapa 3 — Testar drenagem automática de condensado', 'Acionar o botão de teste do dreno eletrônico por 3 segundos e confirmar descarga desobstruída para o separador água/óleo.']
+          ]
+        },
+        'CHK-MNT-019': {
+          id: 'CHK-MNT-019',
+          version: 'v1.1-rev',
+          status: 'Em revisão',
+          title: 'Checklist de Manutenção: Torno CNC Romi GL-240',
+          author: 'Marina Silva (Processos)',
+          date: '19/12/2026',
+          origin: 'MOD-CHK-02',
+          params: [
+            ['Tag do ativo', 'CNC-USN-04'],
+            ['Rotação máxima', '4.500 rpm'],
+            ['Comando', 'Fanuc 0i-TF'],
+            ['Localização', 'Célula de Usinagem 1']
+          ],
+          epis: [
+            '<strong>EPIs obrigatórios:</strong> Óculos de proteção, calçado de segurança e avental resistente a fluido de corte.',
+            '<strong>Riscos mapeados:</strong> Partida acidental do eixo-árvore, projeção de cavacos e contato com fluido solúvel.',
+            '<strong>Referência:</strong> Manual Romi GL-240 cap. 4 e procedimento PROC-SEG-007.'
+          ],
+          steps: [
+            ['Item 1 — Conferir nível do fluido refrigerante solúvel (mín. 80%)', 'Pré-requisito: refratômetro calibrado · Critério: concentração entre 6% e 8%.'],
+            ['Item 2 — Testar intertravamento da porta frontal e botão de emergência', 'Risco: partida acidental · Critério: eixo-árvore deve travar imediatamente ao abrir a porta.']
+          ]
+        },
+        'PROC-SEG-007': {
+          id: 'PROC-SEG-007',
+          version: 'v2.0',
+          status: 'Publicado',
+          title: 'Bloqueio e Etiquetagem (LOTO) — Painel 440V',
+          author: 'Roberto Alves (Segurança)',
+          date: '12/12/2026',
+          origin: 'MOD-SEG-01',
+          params: [
+            ['Tensão nominal', '440V Trifásico'],
+            ['Disjuntor geral', 'QDG-B-01'],
+            ['Energia residual', 'Banco de capacitores (5 min)'],
+            ['Localização', 'Subestação Secundária B']
+          ],
+          epis: [
+            '<strong>EPIs obrigatórios:</strong> Vestimenta antichama ATPV 8 cal/cm², luva isolante classe 0 e viseira arco elétrico.',
+            '<strong>Riscos mapeados:</strong> Choque elétrico, arco elétrico e energização inadvertida por terceiros.',
+            '<strong>Referência:</strong> NR-10 e procedimento interno de isolamento de energias perigosas.'
+          ],
+          steps: [
+            ['Etapa 1 — Desligar carga e seccionar disjuntor principal QDG-B-01', 'Confirmar ausência de corrente na carga antes da abertura da seccionadora.'],
+            ['Etapa 2 — Aplicar cadeado individual, garra múltipla e etiqueta datada', 'Cada integrante da equipe deve instalar seu próprio cadeado e etiqueta nominal.'],
+            ['Etapa 3 — Realizar teste de tensão zero (regra: testar-medir-testar)', 'Validar multímetro CAT IV em fonte conhecida antes e depois da medição no barramento.']
+          ]
+        },
+        'CHK-INS-031': {
+          id: 'CHK-INS-031',
+          version: 'v1.2-draft',
+          status: 'Rascunho',
+          title: 'Checklist Pré-Turno: Empilhadeira Elétrica 2,5t',
+          author: 'Ana Paula Costa (Logística)',
+          date: '19/12/2026',
+          origin: 'MOD-CHK-02',
+          params: [
+            ['Tag do ativo', 'EMP-LOG-09'],
+            ['Capacidade nominal', '2.500 kg'],
+            ['Bateria', '48V · Lítio'],
+            ['Localização', 'Armazém Central']
+          ],
+          epis: [
+            '<strong>EPIs obrigatórios:</strong> Colete refletivo, calçado com biqueira e cinto de segurança retrátil.',
+            '<strong>Riscos mapeados:</strong> Tombamento lateral, atropelamento em corredor estreito e falha de freio.',
+            '<strong>Referência:</strong> NR-11 e manual do operador.'
+          ],
+          steps: [
+            ['Item 1 — Verificar carga da bateria (mín. 30%) e ausência de alertas no visor', 'Não iniciar turno com falha ativa de tração ou elevação.'],
+            ['Item 2 — Testar buzina, giroflex, faróis e freio de estacionamento', 'Confirmar acionamento imediato antes de retirar o equipamento da doca.']
+          ]
+        },
+        'PROC-EQP-011': {
+          id: 'PROC-EQP-011',
+          version: 'v0.9',
+          status: 'Arquivado',
+          title: 'Ficha de Equipamento: Bomba Centrífuga KSB Meganorm',
+          author: 'Acervo PCM Direto (Importado)',
+          date: '04/11/2026',
+          origin: 'PCM-DIRETO-XML',
+          params: [
+            ['Tag do ativo', 'BMB-RES-01'],
+            ['Vazão nominal', '45 m³/h'],
+            ['Altura manométrica', '32 mca'],
+            ['Status no acervo', 'Arquivado (substituído)']
+          ],
+          epis: [
+            '<strong>EPIs obrigatórios:</strong> Óculos de proteção, luvas nitrílicas e calçado impermeável.',
+            '<strong>Riscos mapeados:</strong> Vazamento de fluido sob pressão e eixo rotativo exposto caso sem proteção.',
+            '<strong>Referência:</strong> Registro legado PCM Direto #11 — substituído por PROC-EQP-042.'
+          ],
+          steps: [
+            ['Etapa 1 — Inspecionar selo mecânico quanto a gotejamento', 'Documento arquivado apenas para consulta histórica; não utilizar em campo sem revisão.']
+          ]
+        }
+      };
+
+      var params = new URLSearchParams(window.location.search);
+      var docKey = params.get('doc') || 'PROC-EQP-042';
+      var currentDoc = docs[docKey] || docs['PROC-EQP-042'];
+
+      function applyStatusBadge(status) {
+        var badge = document.getElementById('doc-status-badge');
+        var icon = document.getElementById('doc-status-icon');
+        var text = document.getElementById('doc-status-text');
+        if (!badge || !icon || !text) return;
+        text.textContent = status;
+        if (status === 'Publicado') {
+          icon.textContent = 'verified';
+          badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container';
+        } else if (status === 'Em revisão') {
+          icon.textContent = 'pending_actions';
+          badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-warning-container dark:bg-dark-warning-container text-light-on-warning-container dark:text-dark-on-warning-container';
+        } else if (status === 'Arquivado') {
+          icon.textContent = 'inventory_2';
+          badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container';
+        } else {
+          icon.textContent = 'edit_note';
+          badge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-sm bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface';
+        }
+      }
+
+      function renderDoc(doc) {
+        document.title = 'Detalhe: ' + doc.id + ' — Procedure Library';
+        var elId = document.getElementById('doc-id');
+        var elVer = document.getElementById('doc-version');
+        var elTitle = document.getElementById('doc-title');
+        var elAuthor = document.getElementById('doc-author');
+        var elDate = document.getElementById('doc-date');
+        var elOrigin = document.getElementById('doc-origin');
+        var elImm = document.getElementById('immutability-text');
+        var elRevLink = document.getElementById('create-revision-link');
+        var elExportTitle = document.getElementById('export-title');
+        var elGrid = document.getElementById('sec-dados-grid');
+        var elEpis = document.getElementById('sec-epis-list');
+        var elSteps = document.getElementById('sec-etapas-list');
+
+        if (elId) elId.textContent = doc.id;
+        if (elVer) elVer.textContent = doc.version;
+        if (elTitle) elTitle.textContent = doc.title;
+        if (elAuthor) elAuthor.textContent = doc.author;
+        if (elDate) elDate.textContent = doc.date;
+        if (elOrigin) elOrigin.textContent = doc.origin;
+        if (elRevLink) elRevLink.href = '../editor-checklist/EditorChecklist.html?doc=' + encodeURIComponent(doc.id) + '&newrev=1';
+        if (elExportTitle) elExportTitle.textContent = 'Exportar ' + doc.id + ' (' + doc.version + ')';
+        if (elImm) {
+          elImm.innerHTML = doc.status === 'Publicado'
+            ? 'A versão publicada <strong>' + doc.version + '</strong> é imutável no aplicativo. Qualquer alteração gera uma nova revisão em rascunho preservando a integridade do histórico.'
+            : 'Documento com status <strong>' + doc.status + '</strong> (' + doc.version + '). Publicação local é explícita e reversível no editor.';
+        }
+        applyStatusBadge(doc.status);
+
+        if (elGrid) {
+          elGrid.innerHTML = doc.params.map(function (p) {
+            return '<div class="p-gutter-md rounded bg-light-surface-container-low dark:bg-dark-surface-container">' +
+              '<span data-design-text-token="label-sm" class="block font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">' + p[0] + '</span>' +
+              '<span data-design-text-token="mono-md" class="font-mono text-mono-md">' + p[1] + '</span>' +
+              '</div>';
+          }).join('');
+        }
+        if (elEpis) {
+          elEpis.innerHTML = doc.epis.map(function (e) {
+            return '<li data-design-text-token="body-lg" class="font-body text-body-lg">' + e + '</li>';
+          }).join('');
+        }
+        if (elSteps) {
+          elSteps.innerHTML = doc.steps.map(function (s) {
+            return '<li class="p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">' +
+              '<span data-design-text-token="title-md" class="font-title text-title-md">' + s[0] + '</span>' +
+              '<p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose">' + s[1] + '</p>' +
+              '</li>';
+          }).join('');
+        }
+      }
+
+      renderDoc(currentDoc);
+
+      var modal = document.getElementById('export-modal');
+      var openBtn = document.getElementById('open-export-btn');
+      var closeBtn = document.getElementById('close-export-btn');
+      var feedback = document.getElementById('export-feedback');
+      if (openBtn && modal) openBtn.addEventListener('click', function () { modal.hidden = false; });
+      if (closeBtn && modal) closeBtn.addEventListener('click', function () { modal.hidden = true; if (feedback) feedback.hidden = true; });
+
+      document.querySelectorAll('.export-opt').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (feedback) {
+            feedback.textContent = 'Pacote ' + btn.getAttribute('data-format') + ' preparado para ' + currentDoc.id + ' ' + currentDoc.version + '.';
+            feedback.hidden = false;
+          }
+        });
+      });
+
+      var revertBtn = document.getElementById('revert-draft-btn');
+      var toast = document.getElementById('revision-toast');
+      var toastMsg = document.getElementById('toast-msg');
+      if (revertBtn && toast && toastMsg) {
+        revertBtn.addEventListener('click', function () {
+          currentDoc.status = 'Rascunho';
+          applyStatusBadge('Rascunho');
+          toastMsg.textContent = currentDoc.id + ' revertido localmente para Rascunho (v1.0 preservada no histórico).';
+          toast.hidden = false;
+          setTimeout(function () { toast.hidden = true; }, 3500);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

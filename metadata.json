@@ -1,0 +1,6 @@
+{
+  "name": "Procedure Library",
+  "description": "Biblioteca local-first de procedimentos técnicos, fichas de equipamento e checklists de manutenção com versionamento, revisão, importação PCM Direto e exportação MD/PDF/DOCX.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
