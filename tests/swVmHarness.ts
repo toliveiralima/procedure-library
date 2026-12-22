@@ -1,5 +1,6 @@
-import vm from 'node:vm';
-import { buildServiceWorkerSource, type GeneratedSwResult } from '../scripts/generateSw.ts';
+import { registerWorker } from '../scripts/swRuntime.mjs';
+import type { GeneratedSwResult } from '../scripts/generateSw.ts';
+import { SW_CACHE_PREFIX } from '../src/utils/swPolicy.ts';
 
 export interface FakeResponseInit {
   status?: number;
@@ -157,7 +158,7 @@ export interface FetchCallRecord {
   credentials: string;
 }
 
-export interface SwVmHarness {
+export interface SwHarness {
   caches: FakeCacheStorage;
   fetchCalls: FetchCallRecord[];
   getSkipWaitingCount: () => number;
@@ -171,14 +172,14 @@ export interface SwVmHarness {
   ) => Promise<{ handled: boolean; response?: FakeResponse }>;
 }
 
-export function createSwVmHarness(
+export function createSwHarness(
   worker: Pick<GeneratedSwResult, 'cacheName' | 'cacheVersion' | 'precacheUrls'>,
   options: {
     origin?: string;
     initialCaches?: FakeCacheStorage;
     fetchHandler: (req: FakeRequest) => Promise<FakeResponse> | FakeResponse;
   }
-): SwVmHarness {
+): SwHarness {
   const origin = options.origin ?? 'https://app.procedure.local';
   const caches = options.initialCaches ?? new FakeCacheStorage(origin);
   const fetchCalls: FetchCallRecord[] = [];
@@ -224,26 +225,15 @@ export function createSwVmHarness(
     },
   };
 
-  // Test only: load the locally generated worker, never user-provided source.
-  const context = vm.createContext({
-    self: selfObj,
-    caches,
-    fetch: fakeFetch,
-    Request: FakeRequest,
-    Response: FakeResponse,
-    URL,
-    Set,
-    Promise,
-    Error,
-    console,
-  }, { codeGeneration: { strings: false, wasm: false } });
-
-  // Accept configuration only. The tests compare the artifact separately.
-  const { cacheName, cacheVersion, precacheUrls } = worker;
-  vm.runInContext(buildServiceWorkerSource(cacheName, cacheVersion, precacheUrls), context, {
-    filename: 'sw.js',
-    timeout: 2000,
-  });
+  registerWorker(
+    { self: selfObj, caches, fetch: fakeFetch, Request: FakeRequest },
+    {
+      CACHE_NAME: worker.cacheName,
+      CACHE_VERSION: worker.cacheVersion,
+      CACHE_PREFIX: SW_CACHE_PREFIX,
+      PRECACHE_URLS: worker.precacheUrls,
+    }
+  );
 
   const invokeLifecycle = async (type: 'install' | 'activate') => {
     const pending: Array<Promise<unknown>> = [];
