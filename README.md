@@ -1,5 +1,7 @@
 # Procedure Library
 
+Create, revise and export technical procedures and checklists locally. Sample documents are for demonstration only. A software license is pending.
+
 Aplicação web **local-first** (React + TypeScript + Vite) para consulta, edição estruturada em blocos, controle de revisões e exportação local de procedimentos técnicos, fichas de equipamento, checklists de manutenção e instruções de segurança (LOTO).
 
 > **Aviso importante — Materiais de referência vs. procedimentos validados**
