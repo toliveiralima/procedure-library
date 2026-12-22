@@ -1,3 +1,4 @@
+import { previewFiles } from './previewFiles.mjs';
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
 import http from 'node:http';
@@ -41,12 +42,9 @@ const MIME = {
   '.png': 'image/png',
 };
 
+const resolvePreview = previewFiles(tmpDist);
 const server = http.createServer((req, res) => {
-  const urlPath = (req.url || '/').split('?')[0];
-  let filePath = path.join(tmpDist, urlPath === '/' ? 'index.html' : urlPath);
-  if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
-    filePath = path.join(tmpDist, 'index.html');
-  }
+  const filePath = resolvePreview(req.url);
   const ext = path.extname(filePath);
   res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
   fs.createReadStream(filePath).pipe(res);
