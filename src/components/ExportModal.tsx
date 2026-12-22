@@ -1,5 +1,6 @@
 import { AlertCircle, CheckCircle2, FileText, X } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useDialogFocus } from './useDialogFocus.ts';
 import type { ExportFormat, ProcedureDocument } from '../types/procedure.ts';
 
 interface ExportModalProps {
@@ -18,57 +19,14 @@ export function ExportModal({
   const [feedback, setFeedback] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busyFormat, setBusyFormat] = useState<ExportFormat | null>(null);
-  const dialogRef = useRef<HTMLDivElement | null>(null);
-  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
-  const previousFocusRef = useRef<HTMLElement | null>(null);
-  const onCloseRef = useRef(onClose);
-  onCloseRef.current = onClose;
+  const { dialogRef, initialFocusRef: closeBtnRef } = useDialogFocus(isOpen, onClose);
 
   useEffect(() => {
     if (!isOpen) {
       setFeedback(null);
       setError(null);
       setBusyFormat(null);
-      return;
     }
-    previousFocusRef.current = document.activeElement as HTMLElement | null;
-    closeBtnRef.current?.focus();
-
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        onCloseRef.current();
-        return;
-      }
-      if (e.key === 'Tab' && dialogRef.current) {
-        const focusable = Array.from(
-          dialogRef.current.querySelectorAll<HTMLElement>(
-            'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-          )
-        );
-        if (focusable.length === 0) return;
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-        const active = document.activeElement as HTMLElement | null;
-        const isInside = Boolean(active && dialogRef.current.contains(active));
-        if (e.shiftKey) {
-          if (!isInside || active === first) {
-            e.preventDefault();
-            last.focus();
-          }
-        } else if (!isInside || active === last) {
-          e.preventDefault();
-          first.focus();
-        }
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => {
-      window.removeEventListener('keydown', onKeyDown);
-      if (previousFocusRef.current?.isConnected) {
-        previousFocusRef.current.focus();
-      }
-    };
   }, [isOpen]);
 
   if (!isOpen) return null;

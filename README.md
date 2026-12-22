@@ -91,3 +91,10 @@ npm run preview
 ## Licença
 
 **Decisão pendente:** nenhuma licença de software foi definida ou aprovada para este repositório até o momento.
+
+## Protótipos avulsos
+
+Mantenha `design/tailwind.config.js` junto dos HTMLs ao visualizar a pasta.
+Para usar um HTML isolado no Stitch ou no AI Studio, execute na raiz com Python 3
+`python scripts/exportar_html.py . ../procedure-html` e use o arquivo gerado.
+Escolha uma pasta de saída nova a cada exportação.
