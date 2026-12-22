@@ -280,6 +280,18 @@ test('Importação PCM Direto: validação, conflitos, duplicidade e mapeamento 
   );
   assert.ok(copyDoc);
   assert.equal(copyDoc.id, 'PROC-EQP-043');
+  for (const [key, prefix] of [
+    ['params', 'p'],
+    ['safetyItems', 's'],
+    ['steps', 'st'],
+  ] as const) {
+    const original = checks[2].item[key];
+    assert.deepEqual(
+      copyDoc[key],
+      original.map((entry, i): unknown => ({ ...entry, id: copyDoc.id + '-' + prefix + '-' + (i + 1) }))
+    );
+    original.forEach((entry, i) => assert.notEqual(copyDoc[key][i], entry));
+  }
   assert.equal(copyDoc.status, 'Rascunho');
   assert.equal(copyDoc.originUrl, 'pcm-direto.local/acervo/proc-eqp-042');
 });

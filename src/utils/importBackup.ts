@@ -442,6 +442,20 @@ export function validatePcmItemsAgainstDocs(
   });
 }
 
+function copyDocumentBlocks(
+  item: Pick<ProcedureDocument, 'params' | 'safetyItems' | 'steps'>,
+  docId: string,
+) {
+  return {
+    params: item.params.map((p, i) => ({ ...p, id: `${docId}-p-${i + 1}` })),
+    safetyItems: item.safetyItems.map((s, i) => ({
+      ...s,
+      id: `${docId}-s-${i + 1}`,
+    })),
+    steps: item.steps.map((s, i) => ({ ...s, id: `${docId}-st-${i + 1}` })),
+  };
+}
+
 export function mapPcmItemToDocument(
   result: ImportValidationResult,
   existingDocs: ProcedureDocument[]
@@ -506,12 +520,7 @@ export function mapPcmItemToDocument(
     revisionToken: 1,
     isDemoData: true,
     safetySummary: cleanStr(item.safetySummary),
-    params: item.params.map((p, i) => ({ ...p, id: `${docId}-p-${i + 1}` })),
-    safetyItems: item.safetyItems.map((s, i) => ({
-      ...s,
-      id: `${docId}-s-${i + 1}`,
-    })),
-    steps: item.steps.map((s, i) => ({ ...s, id: `${docId}-st-${i + 1}` })),
+    ...copyDocumentBlocks(item, docId),
     history: [],
   };
   importedDoc.history = [
@@ -1104,12 +1113,7 @@ export function mergeBackupWithLocal(params: {
         title: `${incoming.title} (Cópia Backup)`,
         originTemplate: incoming.id,
         revisionToken: 1,
-        params: incoming.params.map((p, i) => ({ ...p, id: `${copyId}-p-${i + 1}` })),
-        safetyItems: incoming.safetyItems.map((s, i) => ({
-          ...s,
-          id: `${copyId}-s-${i + 1}`,
-        })),
-        steps: incoming.steps.map((s, i) => ({ ...s, id: `${copyId}-st-${i + 1}` })),
+        ...copyDocumentBlocks(incoming, copyId),
         history: [
           createSnapshot(
             {
