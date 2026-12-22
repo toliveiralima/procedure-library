@@ -57,9 +57,13 @@ export function assertExportableDocument(doc: ProcedureDocument): void {
 }
 
 export function safeFilename(doc: ProcedureDocument, ext: string): string {
-  const cleanId = stripUnsafeControlChars(doc.id)
-    .replace(/[^a-zA-Z0-9_-]+/g, '_')
-    .replace(/^[_-]+|[_-]+$/g, '');
+  const normalizedId = stripUnsafeControlChars(doc.id)
+    .replace(/[^a-zA-Z0-9_-]+/g, '_');
+  let start = 0;
+  let end = normalizedId.length;
+  while (start < end && '_-'.includes(normalizedId.charAt(start))) start++;
+  while (end > start && '_-'.includes(normalizedId.charAt(end - 1))) end--;
+  const cleanId = normalizedId.slice(start, end);
   const cleanVer = stripUnsafeControlChars(doc.version)
     .replace(/[^a-zA-Z0-9._-]+/g, '_')
     .replace(/^\.+/, '')

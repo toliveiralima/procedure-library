@@ -167,7 +167,7 @@ export function parseVersionNumbers(version: string): {
   major: number;
   minor: number;
 } {
-  const match = version.match(/v?(\d+)\.(\d+)/i);
+  const match = version.match(/(?:^|\D)(\d+)\.(\d+)/);
   if (!match) return { major: 1, minor: 0 };
   return {
     major: Number.parseInt(match[1], 10),

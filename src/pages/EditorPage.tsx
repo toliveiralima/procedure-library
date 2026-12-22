@@ -505,7 +505,7 @@ export function EditorPage() {
   };
 
   const handleStepKeyDown = (
-    e: React.KeyboardEvent<HTMLDivElement>,
+    e: React.KeyboardEvent<HTMLElement>,
     index: number
   ) => {
     if (isLocked || !e.altKey) return;
@@ -553,7 +553,7 @@ export function EditorPage() {
       const idx = prev.steps.findIndex((s) => s.id === stepId);
       if (idx < 0) return prev;
       const source = prev.steps[idx];
-      const baseTitle = source.title.replace(/\s*\(cópia\)$/i, '');
+      const baseTitle = source.title.replace(/\(cópia\)$/i, '').trimEnd();
       const cloned: DocStep = {
         ...source,
         id: generateId('st'),
@@ -1393,14 +1393,12 @@ export function EditorPage() {
                       <div
                         id={`step-block-${index}`}
                         key={step.id}
-                        tabIndex={0}
-                        aria-label={`Bloco da etapa ${index + 1}. Pressione Alt e seta para cima ou para baixo para reordenar.`}
-                        onKeyDown={(e) => handleStepKeyDown(e, index)}
                         className="scroll-mt-6 p-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface flex flex-col md:flex-row md:items-start justify-between gap-gutter-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary dark:focus-visible:outline-dark-primary"
                       >
                         <div className="flex items-start gap-gutter-md flex-1 min-w-0">
                           {checklistOn && (
                             <input
+                              onKeyDown={(e) => handleStepKeyDown(e, index)}
                               type="checkbox"
                               disabled={isLocked}
                               checked={Boolean(step.checked)}
@@ -1415,7 +1413,9 @@ export function EditorPage() {
                           )}
                           <div className="flex-1 min-w-0 flex flex-col gap-gutter-xs">
                             <input
+                              onKeyDown={(e) => handleStepKeyDown(e, index)}
                               id={`step-title-${index}`}
+                              aria-keyshortcuts="Alt+ArrowUp Alt+ArrowDown"
                               type="text"
                               readOnly={isLocked}
                               disabled={isLocked}
@@ -1451,6 +1451,7 @@ export function EditorPage() {
                               </span>
                             )}
                             <textarea
+                              onKeyDown={(e) => handleStepKeyDown(e, index)}
                               rows={2}
                               readOnly={isLocked}
                               disabled={isLocked}
@@ -1468,6 +1469,7 @@ export function EditorPage() {
                               }`}
                             />
                             <input
+                              onKeyDown={(e) => handleStepKeyDown(e, index)}
                               type="text"
                               readOnly={isLocked}
                               disabled={isLocked}
@@ -1490,6 +1492,7 @@ export function EditorPage() {
 
                         <div className="flex flex-wrap items-center gap-gutter-xs shrink-0 self-end md:self-start">
                           <button
+                            onKeyDown={(e) => handleStepKeyDown(e, index)}
                             type="button"
                             disabled={isLocked || index === 0}
                             onClick={() => handleMoveStep(index, -1)}
@@ -1500,6 +1503,7 @@ export function EditorPage() {
                             <span>Subir</span>
                           </button>
                           <button
+                            onKeyDown={(e) => handleStepKeyDown(e, index)}
                             type="button"
                             disabled={isLocked || index === draft.steps.length - 1}
                             onClick={() => handleMoveStep(index, 1)}
@@ -1510,6 +1514,7 @@ export function EditorPage() {
                             <span>Descer</span>
                           </button>
                           <button
+                            onKeyDown={(e) => handleStepKeyDown(e, index)}
                             type="button"
                             disabled={isLocked}
                             onClick={() => handleDuplicateStep(step.id)}
@@ -1521,6 +1526,7 @@ export function EditorPage() {
                             <span>Duplicar</span>
                           </button>
                           <button
+                            onKeyDown={(e) => handleStepKeyDown(e, index)}
                             type="button"
                             disabled={isLocked}
                             onClick={() => handleDeleteStep(step.id)}

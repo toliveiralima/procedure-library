@@ -75,9 +75,11 @@ export interface AtomicMergeResult {
 }
 
 export const TAB_ID =
-  typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
-    ? crypto.randomUUID()
-    : `tab-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+  typeof globalThis.crypto?.randomUUID === 'function'
+    ? globalThis.crypto.randomUUID()
+    : globalThis.crypto?.getRandomValues
+      ? 'tab-' + globalThis.crypto.getRandomValues(new Uint32Array(4)).join('-')
+      : `tab-${Date.now()}-${globalThis.performance?.now() ?? 0}`;
 
 let dbInstance: IDBDatabase | null = null;
 let broadcastChannel: BroadcastChannel | null = null;

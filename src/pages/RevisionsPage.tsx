@@ -894,7 +894,6 @@ export function RevisionsPage() {
                   {selectedDoc.history.length === 0 ? (
                     <tr role="row" className="max-md:block">
                       <td
-                        role="cell"
                         colSpan={5}
                         className="max-md:block py-gutter-md px-gutter-sm text-center text-light-on-surface-variant dark:text-dark-on-surface-variant"
                       >
@@ -910,21 +909,21 @@ export function RevisionsPage() {
                         key={`${h.version}-${i}`}
                         className="max-md:block max-md:py-2 hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container transition-colors"
                       >
-                        <td role="cell" className="max-md:block max-md:whitespace-normal max-md:[overflow-wrap:anywhere] max-md:py-1 py-gutter-sm px-gutter-sm font-mono text-mono-md whitespace-nowrap tabular-nums">
+                        <td className="max-md:block max-md:whitespace-normal max-md:[overflow-wrap:anywhere] max-md:py-1 py-gutter-sm px-gutter-sm font-mono text-mono-md whitespace-nowrap tabular-nums">
                           <span aria-hidden="true" className="md:hidden font-semibold">Versão · </span>
                           {h.version}
                         </td>
-                        <td role="cell" className="max-md:block max-md:whitespace-normal max-md:[overflow-wrap:anywhere] max-md:py-1 py-gutter-sm px-gutter-sm whitespace-nowrap">
+                        <td className="max-md:block max-md:whitespace-normal max-md:[overflow-wrap:anywhere] max-md:py-1 py-gutter-sm px-gutter-sm whitespace-nowrap">
                           <span aria-hidden="true" className="md:hidden font-semibold">Status · </span>
                           {h.immutable && h.status === 'Publicado'
                             ? 'Publicado (imutável)'
                             : h.status}
                         </td>
-                        <td role="cell" className="max-md:block max-md:whitespace-normal max-md:[overflow-wrap:anywhere] max-md:py-1 py-gutter-sm px-gutter-sm tabular-nums whitespace-nowrap">
+                        <td className="max-md:block max-md:whitespace-normal max-md:[overflow-wrap:anywhere] max-md:py-1 py-gutter-sm px-gutter-sm tabular-nums whitespace-nowrap">
                           <span aria-hidden="true" className="md:hidden font-semibold">Atualização · </span>
                           {formatPtBrDateTime(h.updatedAt)}
                         </td>
-                        <td role="cell" className="max-md:block max-md:whitespace-normal max-md:[overflow-wrap:anywhere] max-md:py-1 py-gutter-sm px-gutter-sm">
+                        <td className="max-md:block max-md:whitespace-normal max-md:[overflow-wrap:anywhere] max-md:py-1 py-gutter-sm px-gutter-sm">
                           <span aria-hidden="true" className="md:hidden font-semibold">Resumo · </span>
                           <span className="block">{h.changeSummary}</span>
                           <span className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
@@ -937,7 +936,7 @@ export function RevisionsPage() {
                             </span>
                           )}
                         </td>
-                        <td role="cell" className="max-md:block max-md:whitespace-normal max-md:[overflow-wrap:anywhere] max-md:py-1 py-gutter-sm px-gutter-sm text-right whitespace-nowrap">
+                        <td className="max-md:block max-md:whitespace-normal max-md:[overflow-wrap:anywhere] max-md:py-1 py-gutter-sm px-gutter-sm text-right whitespace-nowrap">
                           {isHead ? (
                             <span className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
                               Versão atual

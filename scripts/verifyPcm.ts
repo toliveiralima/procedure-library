@@ -22,9 +22,9 @@ function main() {
   const sourceFiles = fs
     .readdirSync(PCM_DIR)
     .filter((f) => f.endsWith('.xlsx') || f.endsWith('.docx'))
-    .sort();
+    .sort((a, b) => a.localeCompare(b, 'en'));
 
-  const catalogFiles = PCM_CATALOG.map((item) => item.file).sort();
+  const catalogFiles = PCM_CATALOG.map((item) => item.file).sort((a, b) => a.localeCompare(b, 'en'));
   if (sourceFiles.length !== 20 || catalogFiles.length !== 20) {
     throw new Error(
       `Contagem esperada de 20 arquivos PCM: biblioteca-v2=${sourceFiles.length}, catálogo=${catalogFiles.length}`

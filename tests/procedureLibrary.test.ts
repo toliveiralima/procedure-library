@@ -544,6 +544,8 @@ test('Segurança (fixture isolada): bloqueio de URLs perigosas, controle ASCII/X
     ],
   };
 
+  assert.equal(safeFilename({ ...trickyDoc, id: '--__A-B___', version: 'v1.0' }, 'md'), 'A-B_v1.0.md');
+  assert.equal(safeFilename({ ...trickyDoc, id: '_'.repeat(10000), version: 'v1.0' }, 'md'), 'documento_v1.0.md');
   const fname = safeFilename(trickyDoc, 'docx');
   assert.equal(fname.includes('..'), false);
   assert.equal(fname.includes('/'), false);
