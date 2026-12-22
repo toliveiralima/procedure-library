@@ -934,11 +934,20 @@ function buildSwTestFixtureDir(): {
   return { tmpDist, files };
 }
 
+function verifiedWorkerFixture(tmpDist: string) {
+  const generated = generateServiceWorkerFromDist(tmpDist);
+  const { cacheName, cacheVersion, precacheUrls } = generated;
+  assert.equal(
+    fs.readFileSync(generated.swPath, 'utf8'),
+    buildServiceWorkerSource(cacheName, cacheVersion, precacheUrls)
+  );
+  return generated;
+}
+
 test('Offline SW (node:vm): ciclo completo, navegação offline com query, chunks lazy e preservação de outros caches', async () => {
   const { tmpDist, files } = buildSwTestFixtureDir();
   try {
-    const generated = generateServiceWorkerFromDist(tmpDist);
-    const swSource = fs.readFileSync(generated.swPath, 'utf8');
+    const generated = verifiedWorkerFixture(tmpDist);
     const origin = 'https://app.procedure.local';
     const cacheStorage = new FakeCacheStorage(origin);
 
@@ -949,7 +958,7 @@ test('Offline SW (node:vm): ciclo completo, navegação offline com query, chunk
     cacheStorage.clearPutLog();
 
     let isOffline = false;
-    const harness = createSwVmHarness(swSource, {
+    const harness = createSwVmHarness(generated, {
       origin,
       initialCaches: cacheStorage,
       fetchHandler: (req) => {
@@ -1037,8 +1046,7 @@ test('Offline SW (node:vm): ciclo completo, navegação offline com query, chunk
 test('Offline SW (node:vm): falha parcial de instalação preserva versão anterior e limpa cache incompleto', async () => {
   const { tmpDist, files } = buildSwTestFixtureDir();
   try {
-    const generated = generateServiceWorkerFromDist(tmpDist);
-    const swSource = fs.readFileSync(generated.swPath, 'utf8');
+    const generated = verifiedWorkerFixture(tmpDist);
     const origin = 'https://app.procedure.local';
 
     for (const failMode of ['http-500', 'opaque-response'] as const) {
@@ -1052,7 +1060,7 @@ test('Offline SW (node:vm): falha parcial de instalação preserva versão anter
       const unrelated = await cacheStorage.open('cache-nao-relacionado');
       await unrelated.put('/ref', new FakeResponse('ok'));
 
-      const harness = createSwVmHarness(swSource, {
+      const harness = createSwVmHarness(generated, {
         origin,
         initialCaches: cacheStorage,
         fetchHandler: (req) => {
@@ -1099,12 +1107,11 @@ test('Offline SW (node:vm): falha parcial de instalação preserva versão anter
 test('Offline SW (node:vm): bloqueia prontidão falsa se faltar recurso e exclui APIs, terceiros e não-GET', async () => {
   const { tmpDist, files } = buildSwTestFixtureDir();
   try {
-    const generated = generateServiceWorkerFromDist(tmpDist);
-    const swSource = fs.readFileSync(generated.swPath, 'utf8');
+    const generated = verifiedWorkerFixture(tmpDist);
     const origin = 'https://app.procedure.local';
     const cacheStorage = new FakeCacheStorage(origin);
 
-    const harness = createSwVmHarness(swSource, {
+    const harness = createSwVmHarness(generated, {
       origin,
       initialCaches: cacheStorage,
       fetchHandler: (req) => {
@@ -1301,7 +1308,11 @@ test('Offline SW (node:vm): execução isolada do artefato real dist/sw.js gerad
   const origin = 'https://app.procedure.local';
   const cacheStorage = new FakeCacheStorage(origin);
   let offline = false;
-  const harness = createSwVmHarness(swSource, {
+  const harness = createSwVmHarness({
+    cacheName: expectedCacheName,
+    cacheVersion: expectedVersion,
+    precacheUrls: expectedUrls,
+  }, {
     origin,
     initialCaches: cacheStorage,
     fetchHandler: (req) => {

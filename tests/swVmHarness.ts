@@ -1,4 +1,5 @@
 import vm from 'node:vm';
+import { buildServiceWorkerSource, type GeneratedSwResult } from '../scripts/generateSw.ts';
 
 export interface FakeResponseInit {
   status?: number;
@@ -171,7 +172,7 @@ export interface SwVmHarness {
 }
 
 export function createSwVmHarness(
-  swSource: string,
+  worker: Pick<GeneratedSwResult, 'cacheName' | 'cacheVersion' | 'precacheUrls'>,
   options: {
     origin?: string;
     initialCaches?: FakeCacheStorage;
@@ -237,7 +238,12 @@ export function createSwVmHarness(
     console,
   }, { codeGeneration: { strings: false, wasm: false } });
 
-  vm.runInContext(swSource, context, { filename: 'sw.js' });
+  // Accept configuration only. The tests compare the artifact separately.
+  const { cacheName, cacheVersion, precacheUrls } = worker;
+  vm.runInContext(buildServiceWorkerSource(cacheName, cacheVersion, precacheUrls), context, {
+    filename: 'sw.js',
+    timeout: 2000,
+  });
 
   const invokeLifecycle = async (type: 'install' | 'activate') => {
     const pending: Array<Promise<unknown>> = [];
