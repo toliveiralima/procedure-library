@@ -47,6 +47,8 @@ export default defineConfig(() => {
             fs.cpSync(srcAssets, distAssets, { recursive: true, force: true });
           }
           if (fs.existsSync(distDir)) {
+            // Keep internal AI Studio documents out of the static distribution.
+            fs.rmSync(path.join(distDir, 'assets', 'aistudio'), { recursive: true, force: true });
             generateServiceWorkerFromDist(distDir);
             verifyOfflineOutput(distDir);
           }
