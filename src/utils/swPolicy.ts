@@ -108,7 +108,7 @@ export function buildPrecacheList(relativePaths: string[]): string[] {
     }
     normalized.add(`/${clean}`);
   }
-  return Array.from(normalized).sort();
+  return Array.from(normalized).sort((a, b) => a.localeCompare(b, 'en'));
 }
 
 export function shouldHandleFetch(

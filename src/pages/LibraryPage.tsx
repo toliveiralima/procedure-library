@@ -116,6 +116,15 @@ export function LibraryPage() {
   const [editingFilterName, setEditingFilterName] = useState('');
   const [deleteFilterTarget, setDeleteFilterTarget] =
     useState<SavedLibraryFilter | null>(null);
+  const renameInput = useRef<HTMLInputElement>(null);
+  const saveInput = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (editingFilterId !== null) renameInput.current?.focus();
+  }, [editingFilterId]);
+  useEffect(() => {
+    if (savingFilterOpen) saveInput.current?.focus();
+  }, [savingFilterOpen]);
+
   const menuContainerRef = useRef<HTMLDivElement | null>(null);
   const hasRestoredScrollRef = useRef(false);
 
@@ -824,7 +833,7 @@ export function LibraryPage() {
                     type="text"
                     value={editingFilterName}
                     maxLength={60}
-                    autoFocus
+                    ref={renameInput}
                     onChange={(e) => setEditingFilterName(e.target.value)}
                     onKeyDown={(e) => {
                       if (e.key === 'Escape') setEditingFilterId(null);
@@ -896,7 +905,7 @@ export function LibraryPage() {
                   type="text"
                   value={newFilterName}
                   maxLength={60}
-                  autoFocus
+                  ref={saveInput}
                   placeholder="Ex.: Checklists em revisão"
                   onChange={(e) => setNewFilterName(e.target.value)}
                   onKeyDown={(e) => {
