@@ -1,3 +1,4 @@
+import { createSnapshot } from '../utils/procedureLogic.ts';
 import type {
   AppPreferences,
   PcmDiretoSnapshot,
@@ -572,8 +573,17 @@ export const SEED_TEMPLATES: ProcedureTemplate[] = [
   },
 ];
 
+// Only for examples whose latest revision exactly matches the current document.
+function withCurrentRevision(
+  doc: ProcedureDocument,
+  summary: string,
+  immutable: boolean,
+): ProcedureDocument {
+  return { ...doc, history: [createSnapshot(doc, summary, immutable), ...doc.history] };
+}
+
 export const SEED_DOCUMENTS: ProcedureDocument[] = [
-  {
+  withCurrentRevision({
     id: 'PROC-EQP-042',
     category: 'ficha',
     status: 'Publicado',
@@ -630,65 +640,9 @@ export const SEED_DOCUMENTS: ProcedureDocument[] = [
           'Acionar o botão de teste do dreno eletrônico por 3 segundos e confirmar descarga desobstruída para o separador água/óleo.',
       },
     ],
-    history: [
-      {
-        version: 'v1.0',
-        status: 'Publicado',
-        title: 'Ficha de Equipamento: Compressor Parafuso Atlas Copco GA-37',
-        author: 'Carlos Mendes (Manutenção)',
-        category: 'ficha',
-        updatedAt: '2026-12-18T16:30:00.000Z',
-        safetySummary:
-          'Todo procedimento com energia elétrica, ar comprimido ou bloqueio (LOTO) deve ser validado por responsável técnico qualificado.',
-        params: [
-          { id: 'p-1', label: 'Tag do ativo', value: 'CMP-UTL-02' },
-          { id: 'p-2', label: 'Pressão de trabalho', value: '7,5 bar (máx. 8,5)' },
-          { id: 'p-3', label: 'Potência nominal', value: '37 kW · 380V' },
-          { id: 'p-4', label: 'Localização', value: 'Casa de Utilidades B' },
-        ],
-        safetyItems: [
-          {
-            id: 's-1',
-            label: 'EPIs obrigatórios',
-            text: 'Protetor auricular (nível 82 dB), óculos de proteção e calçado de segurança.',
-          },
-          {
-            id: 's-2',
-            label: 'Riscos mapeados',
-            text: 'Ruído contínuo, superfície quente (> 85 °C no separador de óleo) e energia pneumática residual.',
-          },
-          {
-            id: 's-3',
-            label: 'Referência',
-            text: 'Manual do fabricante GA-37 e procedimento PROC-SEG-007 (LOTO).',
-          },
-        ],
-        steps: [
-          {
-            id: 'eqp42-1',
-            title: 'Etapa 1 — Verificar painel Elektronikon e temperatura do elemento',
-            detail:
-              'Confirmar temperatura de descarga entre 72 °C e 95 °C em regime estável. Registrar horas totais e horas em carga.',
-          },
-          {
-            id: 'eqp42-2',
-            title: 'Etapa 2 — Inspecionar visor de nível de óleo lubrificante',
-            detail:
-              'Com o compressor parado há 10 minutos, o nível deve permanecer na faixa verde do visor. Nunca abrir o bujão sob pressão.',
-          },
-          {
-            id: 'eqp42-3',
-            title: 'Etapa 3 — Testar drenagem automática de condensado',
-            detail:
-              'Acionar o botão de teste do dreno eletrônico por 3 segundos e confirmar descarga desobstruída para o separador água/óleo.',
-          },
-        ],
-        changeSummary: 'Publicação inicial local a partir do modelo Ficha de Equipamento.',
-        immutable: true,
-      },
-    ],
-  },
-  {
+    history: [],
+  }, 'Publicação inicial local a partir do modelo Ficha de Equipamento.', true),
+  withCurrentRevision({
     id: 'CHK-MNT-019',
     category: 'checklist',
     status: 'Em revisão',
@@ -747,61 +701,6 @@ export const SEED_DOCUMENTS: ProcedureDocument[] = [
     ],
     history: [
       {
-        version: 'v1.1-rev',
-        status: 'Em revisão',
-        title: 'Checklist de Manutenção: Torno CNC Romi GL-240',
-        author: 'Marina Silva (Processos)',
-        category: 'checklist',
-        updatedAt: '2026-12-19T14:20:00.000Z',
-        safetySummary:
-          'Acionar parada de emergência e verificar pressão hidráulica zero antes de abrir a porta de proteção do cabeçote. Conteúdo não gerado por IA; requer validação de responsável técnico qualificado.',
-        params: [
-          { id: 'p-1', label: 'Tag do ativo', value: 'CNC-USN-04' },
-          { id: 'p-2', label: 'Rotação máxima', value: '4.500 rpm' },
-          { id: 'p-3', label: 'Comando', value: 'Fanuc 0i-TF' },
-          { id: 'p-4', label: 'Localização', value: 'Célula de Usinagem 1' },
-        ],
-        safetyItems: [
-          {
-            id: 's-1',
-            label: 'EPIs obrigatórios',
-            text: 'Óculos de proteção, calçado de segurança e avental resistente a fluido de corte.',
-          },
-          {
-            id: 's-2',
-            label: 'Riscos mapeados',
-            text: 'Partida acidental do eixo-árvore, projeção de cavacos e contato com fluido solúvel.',
-          },
-          {
-            id: 's-3',
-            label: 'Referência',
-            text: 'Manual Romi GL-240 cap. 4 e procedimento PROC-SEG-007.',
-          },
-        ],
-        steps: [
-          {
-            id: 'chk19-1',
-            title: 'Desenergizar chave geral e aguardar parada total do eixo-árvore',
-            detail: 'Pré-requisito: confirmar bloqueio de energia antes da inspeção interna.',
-            checked: true,
-          },
-          {
-            id: 'chk19-2',
-            title: 'Medir concentração do fluido refrigerante com refratômetro (faixa 6%–8%)',
-            detail: 'Pré-requisito: refratômetro calibrado e luvas nitrílicas · Referência: Manual Romi cap. 4.',
-            checked: true,
-          },
-          {
-            id: 'chk19-3',
-            title: 'Testar intertravamento da porta frontal e botão de emergência',
-            detail: 'Risco: partida acidental · Critério: eixo-árvore deve travar imediatamente ao abrir a porta.',
-            checked: false,
-          },
-        ],
-        changeSummary: 'Adicionada medição com refratômetro e bloqueio da porta.',
-        immutable: false,
-      },
-      {
         version: 'v1.0',
         status: 'Publicado',
         title: 'Checklist de Manutenção: Torno CNC Romi GL-240',
@@ -841,8 +740,8 @@ export const SEED_DOCUMENTS: ProcedureDocument[] = [
         immutable: true,
       },
     ],
-  },
-  {
+  }, 'Adicionada medição com refratômetro e bloqueio da porta.', false),
+  withCurrentRevision({
     id: 'PROC-SEG-007',
     category: 'seguranca',
     status: 'Publicado',
@@ -899,59 +798,6 @@ export const SEED_DOCUMENTS: ProcedureDocument[] = [
     ],
     history: [
       {
-        version: 'v2.0',
-        status: 'Publicado',
-        title: 'Bloqueio e Etiquetagem (LOTO) — Painel 440V',
-        author: 'Roberto Alves (Segurança)',
-        category: 'seguranca',
-        updatedAt: '2026-12-12T11:45:00.000Z',
-        safetySummary:
-          'Isolamento de energias perigosas em painel trifásico 440V. Exige profissional habilitado NR-10 e validação local por responsável técnico.',
-        params: [
-          { id: 'p-1', label: 'Tensão nominal', value: '440V Trifásico' },
-          { id: 'p-2', label: 'Disjuntor geral', value: 'QDG-B-01' },
-          { id: 'p-3', label: 'Energia residual', value: 'Banco de capacitores (5 min)' },
-          { id: 'p-4', label: 'Localização', value: 'Subestação Secundária B' },
-        ],
-        safetyItems: [
-          {
-            id: 's-1',
-            label: 'EPIs obrigatórios',
-            text: 'Vestimenta antichama ATPV 8 cal/cm², luva isolante classe 0 e viseira arco elétrico.',
-          },
-          {
-            id: 's-2',
-            label: 'Riscos mapeados',
-            text: 'Choque elétrico, arco elétrico e energização inadvertida por terceiros.',
-          },
-          {
-            id: 's-3',
-            label: 'Referência',
-            text: 'NR-10 e procedimento interno de isolamento de energias perigosas.',
-          },
-        ],
-        steps: [
-          {
-            id: 'seg07-1',
-            title: 'Etapa 1 — Desligar carga e seccionar disjuntor principal QDG-B-01',
-            detail: 'Confirmar ausência de corrente na carga antes da abertura da seccionadora.',
-          },
-          {
-            id: 'seg07-2',
-            title: 'Etapa 2 — Aplicar cadeado individual, garra múltipla e etiqueta datada',
-            detail: 'Cada integrante da equipe deve instalar seu próprio cadeado e etiqueta nominal.',
-          },
-          {
-            id: 'seg07-3',
-            title: 'Etapa 3 — Realizar teste de tensão zero (regra: testar-medir-testar)',
-            detail:
-              'Validar multímetro CAT IV em fonte conhecida antes e depois da medição no barramento.',
-          },
-        ],
-        changeSummary: 'Atualização de EPI antichama e inclusão de espera de 5 min para capacitores.',
-        immutable: true,
-      },
-      {
         version: 'v1.0',
         status: 'Publicado',
         title: 'Bloqueio e Etiquetagem (LOTO) — Painel 440V',
@@ -988,8 +834,8 @@ export const SEED_DOCUMENTS: ProcedureDocument[] = [
         immutable: true,
       },
     ],
-  },
-  {
+  }, 'Atualização de EPI antichama e inclusão de espera de 5 min para capacitores.', true),
+  withCurrentRevision({
     id: 'CHK-INS-031',
     category: 'checklist',
     status: 'Rascunho',
@@ -1048,61 +894,6 @@ export const SEED_DOCUMENTS: ProcedureDocument[] = [
     ],
     history: [
       {
-        version: 'v1.2-draft',
-        status: 'Rascunho',
-        title: 'Checklist Pré-Turno: Empilhadeira Elétrica 2,5t',
-        author: 'Ana Paula Costa (Logística)',
-        category: 'checklist',
-        updatedAt: '2026-12-19T10:10:00.000Z',
-        safetySummary:
-          'Inspeção pré-turno obrigatória antes da movimentação de cargas. Conteúdo demonstrativo; requer validação de responsável técnico qualificado.',
-        params: [
-          { id: 'p-1', label: 'Tag do ativo', value: 'EMP-LOG-09' },
-          { id: 'p-2', label: 'Capacidade nominal', value: '2.500 kg' },
-          { id: 'p-3', label: 'Bateria', value: '48V · Lítio' },
-          { id: 'p-4', label: 'Localização', value: 'Armazém Central' },
-        ],
-        safetyItems: [
-          {
-            id: 's-1',
-            label: 'EPIs obrigatórios',
-            text: 'Colete refletivo, calçado com biqueira e cinto de segurança retrátil.',
-          },
-          {
-            id: 's-2',
-            label: 'Riscos mapeados',
-            text: 'Tombamento lateral, atropelamento em corredor estreito e falha de freio.',
-          },
-          {
-            id: 's-3',
-            label: 'Referência',
-            text: 'NR-11 e manual do operador.',
-          },
-        ],
-        steps: [
-          {
-            id: 'ins31-1',
-            title: 'Item 1 — Verificar carga da bateria (mín. 30%) e ausência de alertas no visor',
-            detail: 'Não iniciar turno com falha ativa de tração ou elevação.',
-            checked: false,
-          },
-          {
-            id: 'ins31-2',
-            title: 'Item 2 — Testar buzina, giroflex, faróis e freio de estacionamento',
-            detail: 'Confirmar acionamento imediato antes de retirar o equipamento da doca.',
-            checked: false,
-          },
-          {
-            id: 'ins31-3',
-            title: 'Item 3 — Inspecionar estado dos garfos, correntes e vazamentos hidráulicos',
-            detail: 'Adicionado na revisão v1.2-draft: verificar trincas na base do garfo.',
-            checked: false,
-          },
-        ],
-        changeSummary: 'Incluído item de inspeção estrutural dos garfos e correntes.',
-        immutable: false,
-      },
-      {
         version: 'v1.1',
         status: 'Publicado',
         title: 'Checklist Pré-Turno: Empilhadeira Elétrica 2,5t',
@@ -1141,7 +932,7 @@ export const SEED_DOCUMENTS: ProcedureDocument[] = [
         immutable: true,
       },
     ],
-  },
+  }, 'Incluído item de inspeção estrutural dos garfos e correntes.', false),
   {
     id: 'PROC-EQP-011',
     category: 'ficha',
