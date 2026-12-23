@@ -1,16 +1,14 @@
 import {
-  AlertTriangle,
   Archive,
-  CheckCircle2,
   Monitor,
   Moon,
   RefreshCw,
   RotateCcw,
   Sun,
-  X,
 } from 'lucide-react';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ConfirmDialog } from '../components/ConfirmDialog.tsx';
+import { FeedbackBanner, type Feedback } from '../components/FeedbackBanner.tsx';
 import { useLibrary } from '../context/LibraryContext.tsx';
 import { DEFAULT_PREFERENCES, SEED_TEMPLATES } from '../data/seedData.ts';
 import type {
@@ -58,10 +56,7 @@ export function SettingsPage() {
     preferences.defaultExportFormat
   );
 
-  const [feedback, setFeedback] = useState<{
-    text: string;
-    variant: 'success' | 'error';
-  } | null>(null);
+  const [feedback, setFeedback] = useState<Feedback | null>(null);
   const [pendingBackup, setPendingBackup] =
     useState<LibraryBackupPayload | null>(null);
   const [restoreMode, setRestoreMode] = useState<'merge' | 'replace'>('merge');
@@ -368,34 +363,7 @@ export function SettingsPage() {
         </p>
       </div>
 
-      {feedback && (
-        <div
-          role={feedback.variant === 'error' ? 'alert' : 'status'}
-          aria-live="polite"
-          className={`flex items-center justify-between gap-gutter-md p-gutter-md rounded-lg border ${
-            feedback.variant === 'error'
-              ? 'border-light-error dark:border-dark-error bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container'
-              : 'border-light-success dark:border-dark-success bg-light-success-container dark:bg-dark-success-container text-light-on-success-container dark:text-dark-on-success-container'
-          }`}
-        >
-          <div className="flex items-center gap-gutter-sm min-w-0">
-            {feedback.variant === 'error' ? (
-              <AlertTriangle className="w-[20px] h-[20px] shrink-0" aria-hidden="true" />
-            ) : (
-              <CheckCircle2 className="w-[20px] h-[20px] shrink-0" aria-hidden="true" />
-            )}
-            <span className="font-body text-body-md">{feedback.text}</span>
-          </div>
-          <button
-            type="button"
-            onClick={() => setFeedback(null)}
-            aria-label="Fechar aviso"
-            className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded hover:bg-black/5 dark:hover:bg-white/10 shrink-0 transition-colors"
-          >
-            <X className="w-[18px] h-[18px]" aria-hidden="true" />
-          </button>
-        </div>
-      )}
+      {feedback && <FeedbackBanner feedback={feedback} onClose={() => setFeedback(null)} />}
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start min-w-0">
         {/* Local Preferences */}
