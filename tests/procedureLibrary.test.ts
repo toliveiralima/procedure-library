@@ -1817,7 +1817,15 @@ test('SEED_TEMPLATES preserva os 3 modelos originais e garante integridade dos m
     assert.ok(ids.includes(originalId), `Modelo original ausente: ${originalId}`);
   }
   assert.ok(SEED_TEMPLATES.length >= 13, 'Esperados ao menos 13 modelos estruturados');
+  const checklists = new Set(['MOD-CHK-02', 'MOD-INS-01', 'MOD-LUB-01', 'MOD-PM-01', 'MOD-TRN-01']);
   for (const tpl of SEED_TEMPLATES) {
+    tpl.params.forEach((param, i) => assert.equal(param.id, `p-${i + 1}`));
+    tpl.safetyItems.forEach((item, i) => assert.equal(item.id, `s-${i + 1}`));
+    tpl.steps.forEach((step, i) => {
+      assert.equal(step.id, `st-${i + 1}`);
+      assert.equal(Object.hasOwn(step, 'checked'), checklists.has(tpl.id), tpl.id);
+      if (checklists.has(tpl.id)) assert.equal(step.checked, false);
+    });
     assert.ok(tpl.title.trim().length > 0, `Título vazio em ${tpl.id}`);
     assert.ok(tpl.description.trim().length > 0, `Descrição vazia em ${tpl.id}`);
     assert.ok(tpl.safetySummary.trim().length > 0, `Aviso vazio em ${tpl.id}`);

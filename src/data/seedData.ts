@@ -17,6 +17,24 @@ export const DEFAULT_PREFERENCES: AppPreferences = {
   updatedAt: '2026-12-19T14:00:00.000Z',
 };
 
+function templateParams(...pairs: [label: string, value: string][]): ProcedureTemplate['params'] {
+  return pairs.map(([label, value], i) => ({ id: `p-${i + 1}`, label, value }));
+}
+
+function templateSafety(...pairs: [label: string, text: string][]): ProcedureTemplate['safetyItems'] {
+  return pairs.map(([label, text], i) => ({ id: `s-${i + 1}`, label, text }));
+}
+
+type StepPair = [title: string, detail: string];
+
+function templateSteps(...pairs: StepPair[]): ProcedureTemplate['steps'] {
+  return pairs.map(([title, detail], i) => ({ id: `st-${i + 1}`, title, detail }));
+}
+
+function checklistSteps(...pairs: StepPair[]): ProcedureTemplate['steps'] {
+  return templateSteps(...pairs).map(step => ({ ...step, checked: false }));
+}
+
 export const SEED_TEMPLATES: ProcedureTemplate[] = [
   {
     id: 'MOD-EQP-01',
@@ -28,46 +46,34 @@ export const SEED_TEMPLATES: ProcedureTemplate[] = [
     blockLabel: '3 blocos padrão',
     safetySummary:
       'Desenergizar e despressurizar o equipamento antes de inspeções internas. Conteúdo demonstrativo; requer validação de responsável técnico qualificado.',
-    params: [
-      { id: 'p-1', label: 'Tag do ativo', value: 'EQP-XXX-00' },
-      { id: 'p-2', label: 'Parâmetro nominal', value: 'A definir' },
-      { id: 'p-3', label: 'Potência / Tensão', value: 'A definir' },
-      { id: 'p-4', label: 'Localização', value: 'A definir' },
-    ],
-    safetyItems: [
-      {
-        id: 's-1',
-        label: 'EPIs obrigatórios',
-        text: 'Óculos de proteção, calçado de segurança e protetor auricular conforme avaliação da área.',
-      },
-      {
-        id: 's-2',
-        label: 'Riscos mapeados',
-        text: 'Superfícies quentes, energia residual e partes móveis.',
-      },
-      {
-        id: 's-3',
-        label: 'Referência',
-        text: 'Manual do fabricante e procedimento PROC-SEG-007 (LOTO).',
-      },
-    ],
-    steps: [
-      {
-        id: 'st-1',
-        title: 'Identificar placa nominal e estado geral do ativo',
-        detail: 'Conferir tag física, integridade das proteções mecânicas e vazamentos aparentes.',
-      },
-      {
-        id: 'st-2',
-        title: 'Verificar instrumentos e parâmetros de operação',
-        detail: 'Registrar pressões, temperaturas ou vibrações dentro da faixa recomendada pelo fabricante.',
-      },
-      {
-        id: 'st-3',
-        title: 'Confirmar condições de parada segura e limpeza',
-        detail: 'Registrar pendências técnicas para revisão antes do retorno à operação.',
-      },
-    ],
+    params: templateParams(
+      ['Tag do ativo', 'EQP-XXX-00'],
+      ['Parâmetro nominal', 'A definir'],
+      ['Potência / Tensão', 'A definir'],
+      ['Localização', 'A definir'],
+    ),
+    safetyItems: templateSafety(
+      [
+        'EPIs obrigatórios',
+        'Óculos de proteção, calçado de segurança e protetor auricular conforme avaliação da área.',
+      ],
+      ['Riscos mapeados', 'Superfícies quentes, energia residual e partes móveis.'],
+      ['Referência', 'Manual do fabricante e procedimento PROC-SEG-007 (LOTO).'],
+    ),
+    steps: templateSteps(
+      [
+        'Identificar placa nominal e estado geral do ativo',
+        'Conferir tag física, integridade das proteções mecânicas e vazamentos aparentes.',
+      ],
+      [
+        'Verificar instrumentos e parâmetros de operação',
+        'Registrar pressões, temperaturas ou vibrações dentro da faixa recomendada pelo fabricante.',
+      ],
+      [
+        'Confirmar condições de parada segura e limpeza',
+        'Registrar pendências técnicas para revisão antes do retorno à operação.',
+      ],
+    ),
   },
   {
     id: 'MOD-CHK-02',
@@ -79,43 +85,30 @@ export const SEED_TEMPLATES: ProcedureTemplate[] = [
     blockLabel: '3 blocos padrão',
     safetySummary:
       'Acionar parada de emergência e confirmar ausência de energia antes de intervenções. Conteúdo não gerado por IA; requer validação de responsável técnico qualificado.',
-    params: [
-      { id: 'p-1', label: 'Tag do ativo', value: 'MNT-XXX-00' },
-      { id: 'p-2', label: 'Periodicidade', value: 'Pré-turno / Semanal' },
-      { id: 'p-3', label: 'Sistema / Linha', value: 'A definir' },
-      { id: 'p-4', label: 'Localização', value: 'A definir' },
-    ],
-    safetyItems: [
-      {
-        id: 's-1',
-        label: 'EPIs obrigatórios',
-        text: 'Óculos de proteção, calçado de segurança e luvas adequadas ao risco mecânico ou químico.',
-      },
-      {
-        id: 's-2',
-        label: 'Riscos mapeados',
-        text: 'Partida acidental, projeção de partículas e contato com fluidos.',
-      },
-      {
-        id: 's-3',
-        label: 'Referência',
-        text: 'Manual de manutenção do equipamento e normas internas de segurança.',
-      },
-    ],
-    steps: [
-      {
-        id: 'st-1',
-        title: 'Conferir níveis de lubrificação e fluidos operacionais',
-        detail: 'Pré-requisito: equipamento nivelado · Critério: dentro da faixa recomendada.',
-        checked: false,
-      },
-      {
-        id: 'st-2',
-        title: 'Testar intertravamentos de segurança e botão de emergência',
-        detail: 'Risco: partida acidental · Critério: parada imediata ao acionar proteção.',
-        checked: false,
-      },
-    ],
+    params: templateParams(
+      ['Tag do ativo', 'MNT-XXX-00'],
+      ['Periodicidade', 'Pré-turno / Semanal'],
+      ['Sistema / Linha', 'A definir'],
+      ['Localização', 'A definir'],
+    ),
+    safetyItems: templateSafety(
+      [
+        'EPIs obrigatórios',
+        'Óculos de proteção, calçado de segurança e luvas adequadas ao risco mecânico ou químico.',
+      ],
+      ['Riscos mapeados', 'Partida acidental, projeção de partículas e contato com fluidos.'],
+      ['Referência', 'Manual de manutenção do equipamento e normas internas de segurança.'],
+    ),
+    steps: checklistSteps(
+      [
+        'Conferir níveis de lubrificação e fluidos operacionais',
+        'Pré-requisito: equipamento nivelado · Critério: dentro da faixa recomendada.',
+      ],
+      [
+        'Testar intertravamentos de segurança e botão de emergência',
+        'Risco: partida acidental · Critério: parada imediata ao acionar proteção.',
+      ],
+    ),
   },
   {
     id: 'MOD-SEG-01',
@@ -127,46 +120,34 @@ export const SEED_TEMPLATES: ProcedureTemplate[] = [
     blockLabel: 'Revisão técnica',
     safetySummary:
       'Procedimento crítico de isolamento de energias perigosas. Exige revisão obrigatória por profissional habilitado (NR-10 / NR-12) antes de qualquer uso real.',
-    params: [
-      { id: 'p-1', label: 'Tensão / Energia', value: 'A definir' },
-      { id: 'p-2', label: 'Ponto de bloqueio', value: 'A definir' },
-      { id: 'p-3', label: 'Energia residual', value: 'Descarregar / Aguardar' },
-      { id: 'p-4', label: 'Localização', value: 'A definir' },
-    ],
-    safetyItems: [
-      {
-        id: 's-1',
-        label: 'EPIs obrigatórios',
-        text: 'Vestimenta antichama, luva isolante compatível com a classe de tensão e proteção facial.',
-      },
-      {
-        id: 's-2',
-        label: 'Riscos mapeados',
-        text: 'Choque elétrico, arco elétrico e energização inadvertida por terceiros.',
-      },
-      {
-        id: 's-3',
-        label: 'Referência',
-        text: 'NR-10, NR-12 e diretriz interna de bloqueio e etiquetagem.',
-      },
-    ],
-    steps: [
-      {
-        id: 'st-1',
-        title: 'Desligar carga e isolar fonte principal de energia',
-        detail: 'Confirmar ausência de carga antes da abertura do dispositivo seccionador.',
-      },
-      {
-        id: 'st-2',
-        title: 'Aplicar cadeado individual, garra múltipla e etiqueta datada',
-        detail: 'Cada integrante da equipe deve instalar seu próprio cadeado e etiqueta nominal.',
-      },
-      {
-        id: 'st-3',
-        title: 'Realizar teste de energia zero (testar-medir-testar)',
-        detail: 'Validar instrumento CAT IV em fonte conhecida antes e após a medição.',
-      },
-    ],
+    params: templateParams(
+      ['Tensão / Energia', 'A definir'],
+      ['Ponto de bloqueio', 'A definir'],
+      ['Energia residual', 'Descarregar / Aguardar'],
+      ['Localização', 'A definir'],
+    ),
+    safetyItems: templateSafety(
+      [
+        'EPIs obrigatórios',
+        'Vestimenta antichama, luva isolante compatível com a classe de tensão e proteção facial.',
+      ],
+      ['Riscos mapeados', 'Choque elétrico, arco elétrico e energização inadvertida por terceiros.'],
+      ['Referência', 'NR-10, NR-12 e diretriz interna de bloqueio e etiquetagem.'],
+    ),
+    steps: templateSteps(
+      [
+        'Desligar carga e isolar fonte principal de energia',
+        'Confirmar ausência de carga antes da abertura do dispositivo seccionador.',
+      ],
+      [
+        'Aplicar cadeado individual, garra múltipla e etiqueta datada',
+        'Cada integrante da equipe deve instalar seu próprio cadeado e etiqueta nominal.',
+      ],
+      [
+        'Realizar teste de energia zero (testar-medir-testar)',
+        'Validar instrumento CAT IV em fonte conhecida antes e após a medição.',
+      ],
+    ),
   },
   {
     id: 'MOD-POP-01',
@@ -178,41 +159,30 @@ export const SEED_TEMPLATES: ProcedureTemplate[] = [
     blockLabel: 'Estrutura POP',
     safetySummary:
       'Modelo estrutural genérico sem parâmetros operacionais predefinidos. Exige preenchimento e validação formal por responsável técnico antes do uso.',
-    params: [
-      { id: 'p-1', label: 'Área / Processo', value: 'A definir' },
-      { id: 'p-2', label: 'Aplicabilidade', value: 'A definir' },
-      { id: 'p-3', label: 'Responsável pela execução', value: 'A definir' },
-      { id: 'p-4', label: 'Periodicidade de revisão', value: 'A definir' },
-    ],
-    safetyItems: [
-      {
-        id: 's-1',
-        label: 'EPIs e proteções',
-        text: 'Definir conforme análise de risco da atividade e normas internas.',
-      },
-      {
-        id: 's-2',
-        label: 'Riscos envolvidos',
-        text: 'Mapear riscos físicos, químicos, ergonômicos ou de energia antes da liberação.',
-      },
-    ],
-    steps: [
-      {
-        id: 'st-1',
-        title: 'Preparação e verificação de pré-requisitos',
-        detail: 'Descrever ferramentas, materiais, liberações e condições iniciais.',
-      },
-      {
-        id: 'st-2',
-        title: 'Execução da sequência operacional',
-        detail: 'Detalhar cada etapa com critério objetivo de verificação.',
-      },
-      {
-        id: 'st-3',
-        title: 'Encerramento e registro',
-        detail: 'Descrever condições de entrega, organização do local e registros obrigatórios.',
-      },
-    ],
+    params: templateParams(
+      ['Área / Processo', 'A definir'],
+      ['Aplicabilidade', 'A definir'],
+      ['Responsável pela execução', 'A definir'],
+      ['Periodicidade de revisão', 'A definir'],
+    ),
+    safetyItems: templateSafety(
+      ['EPIs e proteções', 'Definir conforme análise de risco da atividade e normas internas.'],
+      [
+        'Riscos envolvidos',
+        'Mapear riscos físicos, químicos, ergonômicos ou de energia antes da liberação.',
+      ],
+    ),
+    steps: templateSteps(
+      [
+        'Preparação e verificação de pré-requisitos',
+        'Descrever ferramentas, materiais, liberações e condições iniciais.',
+      ],
+      ['Execução da sequência operacional', 'Detalhar cada etapa com critério objetivo de verificação.'],
+      [
+        'Encerramento e registro',
+        'Descrever condições de entrega, organização do local e registros obrigatórios.',
+      ],
+    ),
   },
   {
     id: 'MOD-IT-01',
@@ -224,35 +194,19 @@ export const SEED_TEMPLATES: ProcedureTemplate[] = [
     blockLabel: 'Estrutura IT',
     safetySummary:
       'Esqueleto editável. Inserir somente parâmetros confirmados em manual técnico ou engenharia interna e validar antes da aplicação.',
-    params: [
-      { id: 'p-1', label: 'Posto / Equipamento', value: 'A definir' },
-      { id: 'p-2', label: 'Ferramentas necessárias', value: 'A definir' },
-      { id: 'p-3', label: 'Referência técnica', value: 'A definir' },
-    ],
-    safetyItems: [
-      {
-        id: 's-1',
-        label: 'Cuidados obrigatórios',
-        text: 'Registrar EPIs, bloqueios e advertências aplicáveis à tarefa.',
-      },
-    ],
-    steps: [
-      {
-        id: 'st-1',
-        title: 'Confirmar condição segura e insumos',
-        detail: 'Descrever o que checar antes de iniciar a tarefa.',
-      },
-      {
-        id: 'st-2',
-        title: 'Executar ação principal',
-        detail: 'Detalhar passo a passo com linguagem direta e inequívoca.',
-      },
-      {
-        id: 'st-3',
-        title: 'Validar resultado',
-        detail: 'Informar o critério de aceitação e o encaminhamento em caso de desvio.',
-      },
-    ],
+    params: templateParams(
+      ['Posto / Equipamento', 'A definir'],
+      ['Ferramentas necessárias', 'A definir'],
+      ['Referência técnica', 'A definir'],
+    ),
+    safetyItems: templateSafety(
+      ['Cuidados obrigatórios', 'Registrar EPIs, bloqueios e advertências aplicáveis à tarefa.'],
+    ),
+    steps: templateSteps(
+      ['Confirmar condição segura e insumos', 'Descrever o que checar antes de iniciar a tarefa.'],
+      ['Executar ação principal', 'Detalhar passo a passo com linguagem direta e inequívoca.'],
+      ['Validar resultado', 'Informar o critério de aceitação e o encaminhamento em caso de desvio.'],
+    ),
   },
   {
     id: 'MOD-INS-01',
@@ -264,38 +218,28 @@ export const SEED_TEMPLATES: ProcedureTemplate[] = [
     blockLabel: 'Checklist editável',
     safetySummary:
       'Modelo genérico de inspeção. Definir pontos de parada segura, riscos e tolerâncias oficiais do fabricante antes de ir a campo.',
-    params: [
-      { id: 'p-1', label: 'Tag / Ativo', value: 'A definir' },
-      { id: 'p-2', label: 'Tipo de inspeção', value: 'Visual / Funcional' },
-      { id: 'p-3', label: 'Frequência', value: 'A definir' },
-    ],
-    safetyItems: [
-      {
-        id: 's-1',
-        label: 'Condição de acesso',
-        text: 'Confirmar se a inspeção ocorre em operação protegida ou com ativo parado/bloqueado.',
-      },
-    ],
-    steps: [
-      {
-        id: 'st-1',
-        title: 'Verificar integridade externa e proteções',
-        detail: 'Critério: preencher conforme padrão aplicável.',
-        checked: false,
-      },
-      {
-        id: 'st-2',
-        title: 'Verificar ruídos, folgas ou vazamentos anormais',
-        detail: 'Registrar localização e gravidade de qualquer anomalia.',
-        checked: false,
-      },
-      {
-        id: 'st-3',
-        title: 'Consolidar pendências e recomendação',
-        detail: 'Indicar se o ativo segue liberado ou requer intervenção programada.',
-        checked: false,
-      },
-    ],
+    params: templateParams(
+      ['Tag / Ativo', 'A definir'],
+      ['Tipo de inspeção', 'Visual / Funcional'],
+      ['Frequência', 'A definir'],
+    ),
+    safetyItems: templateSafety(
+      [
+        'Condição de acesso',
+        'Confirmar se a inspeção ocorre em operação protegida ou com ativo parado/bloqueado.',
+      ],
+    ),
+    steps: checklistSteps(
+      ['Verificar integridade externa e proteções', 'Critério: preencher conforme padrão aplicável.'],
+      [
+        'Verificar ruídos, folgas ou vazamentos anormais',
+        'Registrar localização e gravidade de qualquer anomalia.',
+      ],
+      [
+        'Consolidar pendências e recomendação',
+        'Indicar se o ativo segue liberado ou requer intervenção programada.',
+      ],
+    ),
   },
   {
     id: 'MOD-LUB-01',
@@ -307,33 +251,28 @@ export const SEED_TEMPLATES: ProcedureTemplate[] = [
     blockLabel: 'Checklist editável',
     safetySummary:
       'Não contém especificações de óleo, graxa, volume ou intervalo. Preencher exclusivamente a partir do manual do equipamento.',
-    params: [
-      { id: 'p-1', label: 'Equipamento / Linha', value: 'A definir' },
-      { id: 'p-2', label: 'Lubrificante homologado', value: 'A definir' },
-      { id: 'p-3', label: 'Método / Aplicador', value: 'A definir' },
-      { id: 'p-4', label: 'Periodicidade', value: 'A definir' },
-    ],
-    safetyItems: [
-      {
-        id: 's-1',
-        label: 'EPIs e risco químico',
-        text: 'Consultar FISPQ/FDS do produto homologado e descartar resíduos conforme procedimento ambiental.',
-      },
-    ],
-    steps: [
-      {
-        id: 'st-1',
-        title: 'Preparar ponto e identificar bico/reservatório correto',
-        detail: 'Limpar externamente antes da aplicação para evitar contaminação.',
-        checked: false,
-      },
-      {
-        id: 'st-2',
-        title: 'Aplicar lubrificante homologado conforme especificação',
-        detail: 'Registrar quantidade/nível efetivamente verificado.',
-        checked: false,
-      },
-    ],
+    params: templateParams(
+      ['Equipamento / Linha', 'A definir'],
+      ['Lubrificante homologado', 'A definir'],
+      ['Método / Aplicador', 'A definir'],
+      ['Periodicidade', 'A definir'],
+    ),
+    safetyItems: templateSafety(
+      [
+        'EPIs e risco químico',
+        'Consultar FISPQ/FDS do produto homologado e descartar resíduos conforme procedimento ambiental.',
+      ],
+    ),
+    steps: checklistSteps(
+      [
+        'Preparar ponto e identificar bico/reservatório correto',
+        'Limpar externamente antes da aplicação para evitar contaminação.',
+      ],
+      [
+        'Aplicar lubrificante homologado conforme especificação',
+        'Registrar quantidade/nível efetivamente verificado.',
+      ],
+    ),
   },
   {
     id: 'MOD-PM-01',
@@ -345,39 +284,32 @@ export const SEED_TEMPLATES: ProcedureTemplate[] = [
     blockLabel: 'Checklist editável',
     safetySummary:
       'Modelo sem parâmetros técnicos fixos. Exige revisão do PCM/manutenção e validação de isolamento de energias antes da execução.',
-    params: [
-      { id: 'p-1', label: 'Tag / Sistema', value: 'A definir' },
-      { id: 'p-2', label: 'Plano / Frequência', value: 'A definir' },
-      { id: 'p-3', label: 'Tempo estimado', value: 'A definir' },
-      { id: 'p-4', label: 'Especialidade', value: 'A definir' },
-    ],
-    safetyItems: [
-      {
-        id: 's-1',
-        label: 'Isolamento de energias',
-        text: 'Referenciar o procedimento de bloqueio/etiquetagem (LOTO) aplicável ao ativo.',
-      },
-    ],
-    steps: [
-      {
-        id: 'st-1',
-        title: 'Confirmar liberação, peças e bloqueio seguro',
-        detail: 'Garantir disponibilidade de materiais antes de iniciar a parada.',
-        checked: false,
-      },
-      {
-        id: 'st-2',
-        title: 'Executar inspeções, ajustes ou substituições previstas',
-        detail: 'Detalhar critérios oficiais do fabricante ou plano interno.',
-        checked: false,
-      },
-      {
-        id: 'st-3',
-        title: 'Realizar teste funcional e encerramento',
-        detail: 'Registrar observações, pendências e confirmação de recolocação das proteções.',
-        checked: false,
-      },
-    ],
+    params: templateParams(
+      ['Tag / Sistema', 'A definir'],
+      ['Plano / Frequência', 'A definir'],
+      ['Tempo estimado', 'A definir'],
+      ['Especialidade', 'A definir'],
+    ),
+    safetyItems: templateSafety(
+      [
+        'Isolamento de energias',
+        'Referenciar o procedimento de bloqueio/etiquetagem (LOTO) aplicável ao ativo.',
+      ],
+    ),
+    steps: checklistSteps(
+      [
+        'Confirmar liberação, peças e bloqueio seguro',
+        'Garantir disponibilidade de materiais antes de iniciar a parada.',
+      ],
+      [
+        'Executar inspeções, ajustes ou substituições previstas',
+        'Detalhar critérios oficiais do fabricante ou plano interno.',
+      ],
+      [
+        'Realizar teste funcional e encerramento',
+        'Registrar observações, pendências e confirmação de recolocação das proteções.',
+      ],
+    ),
   },
   {
     id: 'MOD-DIA-01',
@@ -389,35 +321,31 @@ export const SEED_TEMPLATES: ProcedureTemplate[] = [
     blockLabel: 'Estrutura lógica',
     safetySummary:
       'Modelo genérico de apoio ao diagnóstico. Diagnósticos envolvendo sistemas energizados ou pressurizados exigem profissional habilitado.',
-    params: [
-      { id: 'p-1', label: 'Equipamento / Subsistema', value: 'A definir' },
-      { id: 'p-2', label: 'Sintoma principal', value: 'A definir' },
-      { id: 'p-3', label: 'Criticidade', value: 'A definir' },
-    ],
-    safetyItems: [
-      {
-        id: 's-1',
-        label: 'Limites de intervenção',
-        text: 'Descrever quando interromper a análise e acionar equipe especializada.',
-      },
-    ],
-    steps: [
-      {
-        id: 'st-1',
-        title: 'Registrar sintoma e histórico recente',
-        detail: 'Coletar alertas, alarmes, condição operacional e intervenções anteriores.',
-      },
-      {
-        id: 'st-2',
-        title: 'Executar verificações progressivas',
-        detail: 'Listar hipóteses da mais simples para a mais complexa, com evidências esperadas.',
-      },
-      {
-        id: 'st-3',
-        title: 'Definir ação de contenção ou encaminhamento',
-        detail: 'Registrar causa confirmada (se houver) e recomendação de ação corretiva.',
-      },
-    ],
+    params: templateParams(
+      ['Equipamento / Subsistema', 'A definir'],
+      ['Sintoma principal', 'A definir'],
+      ['Criticidade', 'A definir'],
+    ),
+    safetyItems: templateSafety(
+      [
+        'Limites de intervenção',
+        'Descrever quando interromper a análise e acionar equipe especializada.',
+      ],
+    ),
+    steps: templateSteps(
+      [
+        'Registrar sintoma e histórico recente',
+        'Coletar alertas, alarmes, condição operacional e intervenções anteriores.',
+      ],
+      [
+        'Executar verificações progressivas',
+        'Listar hipóteses da mais simples para a mais complexa, com evidências esperadas.',
+      ],
+      [
+        'Definir ação de contenção ou encaminhamento',
+        'Registrar causa confirmada (se houver) e recomendação de ação corretiva.',
+      ],
+    ),
   },
   {
     id: 'MOD-LUP-01',
@@ -429,30 +357,24 @@ export const SEED_TEMPLATES: ProcedureTemplate[] = [
     blockLabel: 'Comunicação rápida',
     safetySummary:
       'A LUP não substitui procedimentos completos de segurança nem treinamentos obrigatórios. Validar conteúdo com a área técnica responsável.',
-    params: [
-      { id: 'p-1', label: 'Tema central', value: 'A definir' },
-      { id: 'p-2', label: 'Público-alvo', value: 'A definir' },
-      { id: 'p-3', label: 'Local de aplicação', value: 'A definir' },
-    ],
-    safetyItems: [
-      {
-        id: 's-1',
-        label: 'Ponto crítico de atenção',
-        text: 'Destacar o erro comum a evitar e a condição correta esperada.',
-      },
-    ],
-    steps: [
-      {
-        id: 'st-1',
-        title: 'Situação incorreta / risco identificado',
-        detail: 'Explicar de forma objetiva o que não deve ser feito e o risco associado.',
-      },
-      {
-        id: 'st-2',
-        title: 'Condição correta / padrão esperado',
-        detail: 'Descrever o procedimento correto de maneira simples e verificável.',
-      },
-    ],
+    params: templateParams(
+      ['Tema central', 'A definir'],
+      ['Público-alvo', 'A definir'],
+      ['Local de aplicação', 'A definir'],
+    ),
+    safetyItems: templateSafety(
+      ['Ponto crítico de atenção', 'Destacar o erro comum a evitar e a condição correta esperada.'],
+    ),
+    steps: templateSteps(
+      [
+        'Situação incorreta / risco identificado',
+        'Explicar de forma objetiva o que não deve ser feito e o risco associado.',
+      ],
+      [
+        'Condição correta / padrão esperado',
+        'Descrever o procedimento correto de maneira simples e verificável.',
+      ],
+    ),
   },
   {
     id: 'MOD-SET-01',
@@ -464,35 +386,31 @@ export const SEED_TEMPLATES: ProcedureTemplate[] = [
     blockLabel: 'Estrutura setup',
     safetySummary:
       'Modelo editável sem valores de ajuste predefinidos. Inserir somente parâmetros validados pela engenharia de processo.',
-    params: [
-      { id: 'p-1', label: 'Linha / Máquina', value: 'A definir' },
-      { id: 'p-2', label: 'Produto origem / destino', value: 'A definir' },
-      { id: 'p-3', label: 'Meta de tempo', value: 'A definir' },
-    ],
-    safetyItems: [
-      {
-        id: 's-1',
-        label: 'Segurança na troca',
-        text: 'Indicar bloqueios necessários durante remoção e montagem de ferramentas ou guias.',
-      },
-    ],
-    steps: [
-      {
-        id: 'st-1',
-        title: 'Atividades externas (antes da parada)',
-        detail: 'Separar dispositivos, ferramentas, documentação e insumos previamente.',
-      },
-      {
-        id: 'st-2',
-        title: 'Troca e ajustes mecânicos/operacionais',
-        detail: 'Registrar ordem segura de desmontagem, limpeza e montagem.',
-      },
-      {
-        id: 'st-3',
-        title: 'Verificação inicial e liberação da linha',
-        detail: 'Conferir primeiras unidades e confirmar todas as proteções instaladas.',
-      },
-    ],
+    params: templateParams(
+      ['Linha / Máquina', 'A definir'],
+      ['Produto origem / destino', 'A definir'],
+      ['Meta de tempo', 'A definir'],
+    ),
+    safetyItems: templateSafety(
+      [
+        'Segurança na troca',
+        'Indicar bloqueios necessários durante remoção e montagem de ferramentas ou guias.',
+      ],
+    ),
+    steps: templateSteps(
+      [
+        'Atividades externas (antes da parada)',
+        'Separar dispositivos, ferramentas, documentação e insumos previamente.',
+      ],
+      [
+        'Troca e ajustes mecânicos/operacionais',
+        'Registrar ordem segura de desmontagem, limpeza e montagem.',
+      ],
+      [
+        'Verificação inicial e liberação da linha',
+        'Conferir primeiras unidades e confirmar todas as proteções instaladas.',
+      ],
+    ),
   },
   {
     id: 'MOD-TRN-01',
@@ -504,32 +422,27 @@ export const SEED_TEMPLATES: ProcedureTemplate[] = [
     blockLabel: 'Checklist de turno',
     safetySummary:
       'Registro informativo de continuidade operacional. Condições inseguras ou bloqueios ativos devem ser comunicados imediatamente ao supervisor.',
-    params: [
-      { id: 'p-1', label: 'Setor / Área', value: 'A definir' },
-      { id: 'p-2', label: 'Turno entregue', value: 'A definir' },
-      { id: 'p-3', label: 'Turno recebido', value: 'A definir' },
-    ],
-    safetyItems: [
-      {
-        id: 's-1',
-        label: 'Avisos críticos de segurança',
-        text: 'Listar bloqueios LOTO ativos, áreas isoladas e permissões de trabalho em andamento.',
-      },
-    ],
-    steps: [
-      {
-        id: 'st-1',
-        title: 'Revisar equipamentos em falha ou restrição',
-        detail: 'Informar código do ativo, sintoma e status da ordem de serviço.',
-        checked: false,
-      },
-      {
-        id: 'st-2',
-        title: 'Confirmar pendências prioritárias para o próximo turno',
-        detail: 'Alinhar responsáveis, peças pendentes e prazos combinados.',
-        checked: false,
-      },
-    ],
+    params: templateParams(
+      ['Setor / Área', 'A definir'],
+      ['Turno entregue', 'A definir'],
+      ['Turno recebido', 'A definir'],
+    ),
+    safetyItems: templateSafety(
+      [
+        'Avisos críticos de segurança',
+        'Listar bloqueios LOTO ativos, áreas isoladas e permissões de trabalho em andamento.',
+      ],
+    ),
+    steps: checklistSteps(
+      [
+        'Revisar equipamentos em falha ou restrição',
+        'Informar código do ativo, sintoma e status da ordem de serviço.',
+      ],
+      [
+        'Confirmar pendências prioritárias para o próximo turno',
+        'Alinhar responsáveis, peças pendentes e prazos combinados.',
+      ],
+    ),
   },
   {
     id: 'MOD-MEL-01',
@@ -541,35 +454,28 @@ export const SEED_TEMPLATES: ProcedureTemplate[] = [
     blockLabel: 'Estrutura melhoria',
     safetySummary:
       'Alterações em máquinas, processos ou proteções exigem gestão de mudança e aprovação técnica formal antes da implantação.',
-    params: [
-      { id: 'p-1', label: 'Área / Ativo', value: 'A definir' },
-      { id: 'p-2', label: 'Categoria', value: 'Segurança / Qualidade / Confiabilidade' },
-      { id: 'p-3', label: 'Proponente', value: 'A definir' },
-    ],
-    safetyItems: [
-      {
-        id: 's-1',
-        label: 'Avaliação de risco da mudança',
-        text: 'Confirmar se a melhoria introduz novos riscos ou exige atualização de POP/NR.',
-      },
-    ],
-    steps: [
-      {
-        id: 'st-1',
-        title: 'Descrever problema ou oportunidade atual',
-        detail: 'Apresentar fatos observados, impacto e evidências disponíveis.',
-      },
-      {
-        id: 'st-2',
-        title: 'Detalhar proposta de solução e recursos',
-        detail: 'Informar etapas de execução, responsáveis e necessidade de validação técnica.',
-      },
-      {
-        id: 'st-3',
-        title: 'Definir critério de acompanhamento',
-        detail: 'Registrar como será medido o resultado após implantação.',
-      },
-    ],
+    params: templateParams(
+      ['Área / Ativo', 'A definir'],
+      ['Categoria', 'Segurança / Qualidade / Confiabilidade'],
+      ['Proponente', 'A definir'],
+    ),
+    safetyItems: templateSafety(
+      [
+        'Avaliação de risco da mudança',
+        'Confirmar se a melhoria introduz novos riscos ou exige atualização de POP/NR.',
+      ],
+    ),
+    steps: templateSteps(
+      [
+        'Descrever problema ou oportunidade atual',
+        'Apresentar fatos observados, impacto e evidências disponíveis.',
+      ],
+      [
+        'Detalhar proposta de solução e recursos',
+        'Informar etapas de execução, responsáveis e necessidade de validação técnica.',
+      ],
+      ['Definir critério de acompanhamento', 'Registrar como será medido o resultado após implantação.'],
+    ),
   },
 ];
 
