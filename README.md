@@ -94,7 +94,7 @@ npm run preview
 
 ## Protótipos avulsos
 
-Mantenha `tailwind.config.js` e `desktop-header.js` junto dos HTMLs em `design/`. O cabeçalho compartilhado usa JavaScript e mantém os campos de busca próprios de cada tela.
+Mantenha `tailwind.config.js` e `desktop-header.js` junto dos HTMLs em `design/`. O cabeçalho e a navegação usam JavaScript e preservam a busca e o link ativo de cada tela.
 Para usar um HTML isolado no Stitch ou no AI Studio, execute na raiz com Python 3
 `python scripts/exportar_html.py . ../procedure-html` e use o arquivo gerado.
 Escolha uma pasta de saída nova a cada exportação.

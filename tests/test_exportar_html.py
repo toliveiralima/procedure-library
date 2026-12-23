@@ -21,6 +21,11 @@ class ExportacaoHTML(unittest.TestCase):
                     self.assertIn("<header ", html)
                     self.assertIn('id="theme-toggle"', html)
                     fonte = origem.read_text(encoding="utf-8")
+                    if './desktop-header.js' in fonte:
+                        pagina = fonte.split('data-page="', 1)[1].split('"', 1)[0]
+                        nav = html.split('<nav ', 1)[1].split('</nav>', 1)[0]
+                        self.assertEqual(nav.count('aria-current="page"'), 1)
+                        self.assertRegex(nav, rf'href="[.][.]/{pagina}/[^"]+" aria-current="page"')
                     for campo in ("tpl-search", "imp-search", "rev-search"):
                         if f'data-search-id="{campo}"' in fonte:
                             self.assertIn(f'id="{campo}" type="search"', html)

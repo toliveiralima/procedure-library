@@ -39,7 +39,47 @@
           </a>
         </div>
       </div>
-    </header>`;
+    </header>
+
+    <!-- LINHA 2: Navegação principal -->
+    <nav aria-label="Navegação principal" class="bg-light-surface-container-low dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-lg">
+      <div class="max-w-[1392px] mx-auto flex items-center gap-gutter-xs overflow-x-auto">
+        <a href="../visao-geral/VisaoGeral.html" class="inline-flex items-center min-h-[44px] px-gutter-md border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Visão geral</span>
+        </a>
+        <a href="../biblioteca/Biblioteca.html" class="inline-flex items-center min-h-[44px] px-gutter-md border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Biblioteca</span>
+        </a>
+        <a href="../modelos/Modelos.html" class="inline-flex items-center min-h-[44px] px-gutter-md border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Modelos</span>
+        </a>
+        <a href="../editor-checklist/EditorChecklist.html" class="inline-flex items-center min-h-[44px] px-gutter-md border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Editor</span>
+        </a>
+        <a href="../revisoes/Revisoes.html" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Revisões</span>
+          <span class="inline-flex items-center justify-center min-w-[20px] h-[20px] px-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container tabular-nums">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">2</span>
+          </span>
+        </a>
+        <a href="../importacoes/Importacoes.html" class="inline-flex items-center min-h-[44px] px-gutter-md border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Importações</span>
+        </a>
+        <a href="../configuracoes/Configuracoes.html" class="inline-flex items-center min-h-[44px] px-gutter-md border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Configurações</span>
+        </a>
+      </div>
+    </nav>`;
+  const activeClass = 'border-light-primary dark:border-dark-primary text-light-primary dark:text-dark-primary';
+  const current = Array.from(template.content.querySelectorAll('nav a')).find(
+    link => link.getAttribute('href').split('/')[1] === script.dataset.page
+  );
+  if (!current) throw new Error('Página ausente na navegação do protótipo.');
+  current.setAttribute('aria-current', 'page');
+  current.className = current.className.replace(
+    'border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant',
+    activeClass
+  );
   const { searchId, label, placeholder } = script.dataset;
   if (searchId) {
     const input = template.content.querySelector('input[type="search"]');
