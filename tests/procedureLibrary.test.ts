@@ -1960,3 +1960,14 @@ test('Leitura de JSON mantém erros específicos de snapshot e backup', () => {
     assert.deepEqual(parseAndValidateBackup(raw), { ok: false, error: backupError });
   }
 });
+
+test('IDs dos blocos permanecem estáveis nos exemplos e nas revisões anteriores', () => {
+  for (const doc of SEED_DOCUMENTS) {
+    for (const row of [doc, ...doc.history]) {
+      row.params.forEach((param, i) => assert.equal(param.id, `p-${i + 1}`));
+      row.safetyItems.forEach((item, i) => assert.equal(item.id, `s-${i + 1}`));
+    }
+    const previous = doc.history.at(-1)!;
+    assert.deepEqual(previous.steps.map(step => step.id), doc.steps.slice(0, previous.steps.length).map(step => step.id));
+  }
+});
