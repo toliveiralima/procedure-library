@@ -1947,3 +1947,16 @@ test('Revisões de exemplo mantêm blocos independentes e preservam diferenças 
   assert.ok(archived);
   assert.notDeepEqual(archived.history[0].safetyItems, archived.safetyItems);
 });
+
+test('Leitura de JSON mantém erros específicos de snapshot e backup', () => {
+  const cases = [
+    ['\uFEFF  ', 'O arquivo de snapshot está vazio.', 'O arquivo de backup está vazio.'],
+    ['{', 'O arquivo não contém JSON válido. Verifique a codificação e tente novamente.', 'Arquivo JSON inválido ou corrompido.'],
+    ['{"item":{"__proto__":{}}}', 'Estrutura inválida: esperado objeto JSON seguro de snapshot.', 'Estrutura de backup inválida ou com chaves não permitidas.'],
+    ['á'.repeat(3 * 1024 * 1024), 'O snapshot excede o limite máximo de 5 MB para importação local.', 'O arquivo de backup excede o limite máximo de 5 MB para restauração local.'],
+  ];
+  for (const [raw, snapshotError, backupError] of cases) {
+    assert.deepEqual(parseAndValidatePcmSnapshot(raw), { ok: false, error: snapshotError });
+    assert.deepEqual(parseAndValidateBackup(raw), { ok: false, error: backupError });
+  }
+});
