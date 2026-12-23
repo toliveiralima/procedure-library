@@ -573,17 +573,8 @@ export const SEED_TEMPLATES: ProcedureTemplate[] = [
   },
 ];
 
-// Only for examples whose latest revision exactly matches the current document.
-function withCurrentRevision(
-  doc: ProcedureDocument,
-  summary: string,
-  immutable: boolean,
-): ProcedureDocument {
-  return { ...doc, history: [createSnapshot(doc, summary, immutable), ...doc.history] };
-}
-
-export const SEED_DOCUMENTS: ProcedureDocument[] = [
-  withCurrentRevision({
+const exampleDocuments: ProcedureDocument[] = [
+  {
     id: 'PROC-EQP-042',
     category: 'ficha',
     status: 'Publicado',
@@ -641,8 +632,8 @@ export const SEED_DOCUMENTS: ProcedureDocument[] = [
       },
     ],
     history: [],
-  }, 'Publicação inicial local a partir do modelo Ficha de Equipamento.', true),
-  withCurrentRevision({
+  },
+  {
     id: 'CHK-MNT-019',
     category: 'checklist',
     status: 'Em revisão',
@@ -740,8 +731,8 @@ export const SEED_DOCUMENTS: ProcedureDocument[] = [
         immutable: true,
       },
     ],
-  }, 'Adicionada medição com refratômetro e bloqueio da porta.', false),
-  withCurrentRevision({
+  },
+  {
     id: 'PROC-SEG-007',
     category: 'seguranca',
     status: 'Publicado',
@@ -834,8 +825,8 @@ export const SEED_DOCUMENTS: ProcedureDocument[] = [
         immutable: true,
       },
     ],
-  }, 'Atualização de EPI antichama e inclusão de espera de 5 min para capacitores.', true),
-  withCurrentRevision({
+  },
+  {
     id: 'CHK-INS-031',
     category: 'checklist',
     status: 'Rascunho',
@@ -932,7 +923,7 @@ export const SEED_DOCUMENTS: ProcedureDocument[] = [
         immutable: true,
       },
     ],
-  }, 'Incluído item de inspeção estrutural dos garfos e correntes.', false),
+  },
   {
     id: 'PROC-EQP-011',
     category: 'ficha',
@@ -1017,6 +1008,24 @@ export const SEED_DOCUMENTS: ProcedureDocument[] = [
     ],
   },
 ];
+
+const currentRevisionSummaries = new Map([
+  ['PROC-EQP-042', 'Publicação inicial local a partir do modelo Ficha de Equipamento.'],
+  ['CHK-MNT-019', 'Adicionada medição com refratômetro e bloqueio da porta.'],
+  ['PROC-SEG-007', 'Atualização de EPI antichama e inclusão de espera de 5 min para capacitores.'],
+  ['CHK-INS-031', 'Incluído item de inspeção estrutural dos garfos e correntes.'],
+]);
+
+export const SEED_DOCUMENTS: ProcedureDocument[] = exampleDocuments.map((doc) => {
+  // Archived imports keep their original history, including differences in safety items.
+  if (doc.status === 'Arquivado') return doc;
+
+  const summary = currentRevisionSummaries.get(doc.id);
+  if (!summary) throw new Error('Resumo da revisão ausente para ' + doc.id);
+
+  const current = createSnapshot(doc, summary, doc.status === 'Publicado');
+  return { ...doc, history: [current, ...doc.history] };
+});
 
 export const DEMO_PCM_SNAPSHOT: PcmDiretoSnapshot = {
   source: 'PCM Direto',

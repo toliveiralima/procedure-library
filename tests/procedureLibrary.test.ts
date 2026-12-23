@@ -1917,6 +1917,16 @@ test('buildPrecacheList exclui assets/aistudio/, branding/, sw.js e mapas de có
 
 test('Revisões de exemplo mantêm blocos independentes e preservam diferenças históricas', () => {
   for (const doc of SEED_DOCUMENTS) {
+    if (doc.status !== 'Arquivado') {
+      const current = doc.history[0];
+      assert.equal(current.version, doc.version);
+      assert.equal(current.status, doc.status);
+      assert.equal(current.immutable, doc.status === 'Publicado');
+      assert.ok(current.changeSummary.trim());
+      assert.deepEqual(current.steps, doc.steps);
+      assert.deepEqual(current.params, doc.params);
+      assert.deepEqual(current.safetyItems, doc.safetyItems);
+    }
     for (const revision of doc.history) {
       for (const key of ['params', 'safetyItems', 'steps'] as const) {
         assert.notEqual(revision[key], doc[key]);
