@@ -1,0 +1,597 @@
+[
+  {
+    "id": "MOD-EQP-01",
+    "codePrefix": "PROC-EQP",
+    "category": "ficha",
+    "title": "Ficha de Equipamento",
+    "description": "Inclui identificação nominal, bloco obrigatório de segurança/EPIs e etapas sequenciais de inspeção.",
+    "blockLabel": "3 blocos padrão",
+    "safetySummary": "Desenergizar e despressurizar o equipamento antes de inspeções internas. Conteúdo demonstrativo; requer validação de responsável técnico qualificado.",
+    "params": [
+      {
+        "label": "Tag do ativo",
+        "value": "EQP-XXX-00"
+      },
+      {
+        "label": "Parâmetro nominal",
+        "value": "A definir"
+      },
+      {
+        "label": "Potência / Tensão",
+        "value": "A definir"
+      },
+      {
+        "label": "Localização",
+        "value": "A definir"
+      }
+    ],
+    "safetyItems": [
+      {
+        "label": "EPIs obrigatórios",
+        "text": "Óculos de proteção, calçado de segurança e protetor auricular conforme avaliação da área."
+      },
+      {
+        "label": "Riscos mapeados",
+        "text": "Superfícies quentes, energia residual e partes móveis."
+      },
+      {
+        "label": "Referência",
+        "text": "Manual do fabricante e procedimento PROC-SEG-007 (LOTO)."
+      }
+    ],
+    "steps": [
+      {
+        "title": "Identificar placa nominal e estado geral do ativo",
+        "detail": "Conferir tag física, integridade das proteções mecânicas e vazamentos aparentes."
+      },
+      {
+        "title": "Verificar instrumentos e parâmetros de operação",
+        "detail": "Registrar pressões, temperaturas ou vibrações dentro da faixa recomendada pelo fabricante."
+      },
+      {
+        "title": "Confirmar condições de parada segura e limpeza",
+        "detail": "Registrar pendências técnicas para revisão antes do retorno à operação."
+      }
+    ]
+  },
+  {
+    "id": "MOD-CHK-02",
+    "codePrefix": "CHK-MNT",
+    "category": "checklist",
+    "title": "Checklist de Manutenção",
+    "description": "Estrutura com itens verificáveis, pré-requisitos, riscos mapeados e critérios de aceitação.",
+    "blockLabel": "3 blocos padrão",
+    "safetySummary": "Acionar parada de emergência e confirmar ausência de energia antes de intervenções. Conteúdo não gerado por IA; requer validação de responsável técnico qualificado.",
+    "params": [
+      {
+        "label": "Tag do ativo",
+        "value": "MNT-XXX-00"
+      },
+      {
+        "label": "Periodicidade",
+        "value": "Pré-turno / Semanal"
+      },
+      {
+        "label": "Sistema / Linha",
+        "value": "A definir"
+      },
+      {
+        "label": "Localização",
+        "value": "A definir"
+      }
+    ],
+    "safetyItems": [
+      {
+        "label": "EPIs obrigatórios",
+        "text": "Óculos de proteção, calçado de segurança e luvas adequadas ao risco mecânico ou químico."
+      },
+      {
+        "label": "Riscos mapeados",
+        "text": "Partida acidental, projeção de partículas e contato com fluidos."
+      },
+      {
+        "label": "Referência",
+        "text": "Manual de manutenção do equipamento e normas internas de segurança."
+      }
+    ],
+    "steps": [
+      {
+        "title": "Conferir níveis de lubrificação e fluidos operacionais",
+        "detail": "Pré-requisito: equipamento nivelado · Critério: dentro da faixa recomendada."
+      },
+      {
+        "title": "Testar intertravamentos de segurança e botão de emergência",
+        "detail": "Risco: partida acidental · Critério: parada imediata ao acionar proteção."
+      }
+    ]
+  },
+  {
+    "id": "MOD-SEG-01",
+    "codePrefix": "PROC-SEG",
+    "category": "seguranca",
+    "title": "Bloqueio e Etiquetagem (LOTO)",
+    "description": "Modelo dedicado a isolamento de energias perigosas com verificação de tensão zero e registro de responsável técnico.",
+    "blockLabel": "Revisão técnica",
+    "safetySummary": "Procedimento crítico de isolamento de energias perigosas. Exige revisão obrigatória por profissional habilitado (NR-10 / NR-12) antes de qualquer uso real.",
+    "params": [
+      {
+        "label": "Tensão / Energia",
+        "value": "A definir"
+      },
+      {
+        "label": "Ponto de bloqueio",
+        "value": "A definir"
+      },
+      {
+        "label": "Energia residual",
+        "value": "Descarregar / Aguardar"
+      },
+      {
+        "label": "Localização",
+        "value": "A definir"
+      }
+    ],
+    "safetyItems": [
+      {
+        "label": "EPIs obrigatórios",
+        "text": "Vestimenta antichama, luva isolante compatível com a classe de tensão e proteção facial."
+      },
+      {
+        "label": "Riscos mapeados",
+        "text": "Choque elétrico, arco elétrico e energização inadvertida por terceiros."
+      },
+      {
+        "label": "Referência",
+        "text": "NR-10, NR-12 e diretriz interna de bloqueio e etiquetagem."
+      }
+    ],
+    "steps": [
+      {
+        "title": "Desligar carga e isolar fonte principal de energia",
+        "detail": "Confirmar ausência de carga antes da abertura do dispositivo seccionador."
+      },
+      {
+        "title": "Aplicar cadeado individual, garra múltipla e etiqueta datada",
+        "detail": "Cada integrante da equipe deve instalar seu próprio cadeado e etiqueta nominal."
+      },
+      {
+        "title": "Realizar teste de energia zero (testar-medir-testar)",
+        "detail": "Validar instrumento CAT IV em fonte conhecida antes e após a medição."
+      }
+    ]
+  },
+  {
+    "id": "MOD-POP-01",
+    "codePrefix": "POP",
+    "category": "ficha",
+    "title": "Procedimento Operacional Padrão (POP)",
+    "description": "Estrutura genérica editável para padronizar objetivo, escopo, responsabilidades, recursos e sequência de execução.",
+    "blockLabel": "Estrutura POP",
+    "safetySummary": "Modelo estrutural genérico sem parâmetros operacionais predefinidos. Exige preenchimento e validação formal por responsável técnico antes do uso.",
+    "params": [
+      {
+        "label": "Área / Processo",
+        "value": "A definir"
+      },
+      {
+        "label": "Aplicabilidade",
+        "value": "A definir"
+      },
+      {
+        "label": "Responsável pela execução",
+        "value": "A definir"
+      },
+      {
+        "label": "Periodicidade de revisão",
+        "value": "A definir"
+      }
+    ],
+    "safetyItems": [
+      {
+        "label": "EPIs e proteções",
+        "text": "Definir conforme análise de risco da atividade e normas internas."
+      },
+      {
+        "label": "Riscos envolvidos",
+        "text": "Mapear riscos físicos, químicos, ergonômicos ou de energia antes da liberação."
+      }
+    ],
+    "steps": [
+      {
+        "title": "Preparação e verificação de pré-requisitos",
+        "detail": "Descrever ferramentas, materiais, liberações e condições iniciais."
+      },
+      {
+        "title": "Execução da sequência operacional",
+        "detail": "Detalhar cada etapa com critério objetivo de verificação."
+      },
+      {
+        "title": "Encerramento e registro",
+        "detail": "Descrever condições de entrega, organização do local e registros obrigatórios."
+      }
+    ]
+  },
+  {
+    "id": "MOD-IT-01",
+    "codePrefix": "IT",
+    "category": "ficha",
+    "title": "Instrução de Trabalho (IT)",
+    "description": "Modelo enxuto para detalhar uma tarefa específica com materiais, passos diretos e critérios de qualidade.",
+    "blockLabel": "Estrutura IT",
+    "safetySummary": "Esqueleto editável. Inserir somente parâmetros confirmados em manual técnico ou engenharia interna e validar antes da aplicação.",
+    "params": [
+      {
+        "label": "Posto / Equipamento",
+        "value": "A definir"
+      },
+      {
+        "label": "Ferramentas necessárias",
+        "value": "A definir"
+      },
+      {
+        "label": "Referência técnica",
+        "value": "A definir"
+      }
+    ],
+    "safetyItems": [
+      {
+        "label": "Cuidados obrigatórios",
+        "text": "Registrar EPIs, bloqueios e advertências aplicáveis à tarefa."
+      }
+    ],
+    "steps": [
+      {
+        "title": "Confirmar condição segura e insumos",
+        "detail": "Descrever o que checar antes de iniciar a tarefa."
+      },
+      {
+        "title": "Executar ação principal",
+        "detail": "Detalhar passo a passo com linguagem direta e inequívoca."
+      },
+      {
+        "title": "Validar resultado",
+        "detail": "Informar o critério de aceitação e o encaminhamento em caso de desvio."
+      }
+    ]
+  },
+  {
+    "id": "MOD-INS-01",
+    "codePrefix": "INS",
+    "category": "checklist",
+    "title": "Inspeção Técnica",
+    "description": "Lista verificável para inspeções visuais, funcionais ou dimensionais com espaço para observações.",
+    "blockLabel": "Checklist editável",
+    "safetySummary": "Modelo genérico de inspeção. Definir pontos de parada segura, riscos e tolerâncias oficiais do fabricante antes de ir a campo.",
+    "params": [
+      {
+        "label": "Tag / Ativo",
+        "value": "A definir"
+      },
+      {
+        "label": "Tipo de inspeção",
+        "value": "Visual / Funcional"
+      },
+      {
+        "label": "Frequência",
+        "value": "A definir"
+      }
+    ],
+    "safetyItems": [
+      {
+        "label": "Condição de acesso",
+        "text": "Confirmar se a inspeção ocorre em operação protegida ou com ativo parado/bloqueado."
+      }
+    ],
+    "steps": [
+      {
+        "title": "Verificar integridade externa e proteções",
+        "detail": "Critério: preencher conforme padrão aplicável."
+      },
+      {
+        "title": "Verificar ruídos, folgas ou vazamentos anormais",
+        "detail": "Registrar localização e gravidade de qualquer anomalia."
+      },
+      {
+        "title": "Consolidar pendências e recomendação",
+        "detail": "Indicar se o ativo segue liberado ou requer intervenção programada."
+      }
+    ]
+  },
+  {
+    "id": "MOD-LUB-01",
+    "codePrefix": "LUB",
+    "category": "checklist",
+    "title": "Plano / Rota de Lubrificação",
+    "description": "Esqueleto para registrar pontos de lubrificação, tipo de lubrificante, método e frequência definidos pelo fabricante.",
+    "blockLabel": "Checklist editável",
+    "safetySummary": "Não contém especificações de óleo, graxa, volume ou intervalo. Preencher exclusivamente a partir do manual do equipamento.",
+    "params": [
+      {
+        "label": "Equipamento / Linha",
+        "value": "A definir"
+      },
+      {
+        "label": "Lubrificante homologado",
+        "value": "A definir"
+      },
+      {
+        "label": "Método / Aplicador",
+        "value": "A definir"
+      },
+      {
+        "label": "Periodicidade",
+        "value": "A definir"
+      }
+    ],
+    "safetyItems": [
+      {
+        "label": "EPIs e risco químico",
+        "text": "Consultar FISPQ/FDS do produto homologado e descartar resíduos conforme procedimento ambiental."
+      }
+    ],
+    "steps": [
+      {
+        "title": "Preparar ponto e identificar bico/reservatório correto",
+        "detail": "Limpar externamente antes da aplicação para evitar contaminação."
+      },
+      {
+        "title": "Aplicar lubrificante homologado conforme especificação",
+        "detail": "Registrar quantidade/nível efetivamente verificado."
+      }
+    ]
+  },
+  {
+    "id": "MOD-PM-01",
+    "codePrefix": "PM",
+    "category": "checklist",
+    "title": "Manutenção Preventiva",
+    "description": "Roteiro editável para manutenção preventiva periódica com pré-requisitos, verificação de componentes e liberação.",
+    "blockLabel": "Checklist editável",
+    "safetySummary": "Modelo sem parâmetros técnicos fixos. Exige revisão do PCM/manutenção e validação de isolamento de energias antes da execução.",
+    "params": [
+      {
+        "label": "Tag / Sistema",
+        "value": "A definir"
+      },
+      {
+        "label": "Plano / Frequência",
+        "value": "A definir"
+      },
+      {
+        "label": "Tempo estimado",
+        "value": "A definir"
+      },
+      {
+        "label": "Especialidade",
+        "value": "A definir"
+      }
+    ],
+    "safetyItems": [
+      {
+        "label": "Isolamento de energias",
+        "text": "Referenciar o procedimento de bloqueio/etiquetagem (LOTO) aplicável ao ativo."
+      }
+    ],
+    "steps": [
+      {
+        "title": "Confirmar liberação, peças e bloqueio seguro",
+        "detail": "Garantir disponibilidade de materiais antes de iniciar a parada."
+      },
+      {
+        "title": "Executar inspeções, ajustes ou substituições previstas",
+        "detail": "Detalhar critérios oficiais do fabricante ou plano interno."
+      },
+      {
+        "title": "Realizar teste funcional e encerramento",
+        "detail": "Registrar observações, pendências e confirmação de recolocação das proteções."
+      }
+    ]
+  },
+  {
+    "id": "MOD-DIA-01",
+    "codePrefix": "DIA",
+    "category": "ficha",
+    "title": "Diagnóstico de Falhas",
+    "description": "Guia estruturado para mapear sintoma, verificações iniciais, causas prováveis e ação recomendada.",
+    "blockLabel": "Estrutura lógica",
+    "safetySummary": "Modelo genérico de apoio ao diagnóstico. Diagnósticos envolvendo sistemas energizados ou pressurizados exigem profissional habilitado.",
+    "params": [
+      {
+        "label": "Equipamento / Subsistema",
+        "value": "A definir"
+      },
+      {
+        "label": "Sintoma principal",
+        "value": "A definir"
+      },
+      {
+        "label": "Criticidade",
+        "value": "A definir"
+      }
+    ],
+    "safetyItems": [
+      {
+        "label": "Limites de intervenção",
+        "text": "Descrever quando interromper a análise e acionar equipe especializada."
+      }
+    ],
+    "steps": [
+      {
+        "title": "Registrar sintoma e histórico recente",
+        "detail": "Coletar alertas, alarmes, condição operacional e intervenções anteriores."
+      },
+      {
+        "title": "Executar verificações progressivas",
+        "detail": "Listar hipóteses da mais simples para a mais complexa, com evidências esperadas."
+      },
+      {
+        "title": "Definir ação de contenção ou encaminhamento",
+        "detail": "Registrar causa confirmada (se houver) e recomendação de ação corretiva."
+      }
+    ]
+  },
+  {
+    "id": "MOD-LUP-01",
+    "codePrefix": "LUP",
+    "category": "seguranca",
+    "title": "Lição de Um Ponto (LUP)",
+    "description": "Formato objetivo para comunicar um único risco crítico, boa prática ou padrão visual de operação/segurança.",
+    "blockLabel": "Comunicação rápida",
+    "safetySummary": "A LUP não substitui procedimentos completos de segurança nem treinamentos obrigatórios. Validar conteúdo com a área técnica responsável.",
+    "params": [
+      {
+        "label": "Tema central",
+        "value": "A definir"
+      },
+      {
+        "label": "Público-alvo",
+        "value": "A definir"
+      },
+      {
+        "label": "Local de aplicação",
+        "value": "A definir"
+      }
+    ],
+    "safetyItems": [
+      {
+        "label": "Ponto crítico de atenção",
+        "text": "Destacar o erro comum a evitar e a condição correta esperada."
+      }
+    ],
+    "steps": [
+      {
+        "title": "Situação incorreta / risco identificado",
+        "detail": "Explicar de forma objetiva o que não deve ser feito e o risco associado."
+      },
+      {
+        "title": "Condição correta / padrão esperado",
+        "detail": "Descrever o procedimento correto de maneira simples e verificável."
+      }
+    ]
+  },
+  {
+    "id": "MOD-SET-01",
+    "codePrefix": "SET",
+    "category": "ficha",
+    "title": "Setup e Troca de Formato",
+    "description": "Estrutura para organizar atividades internas/externas, ajustes de mudança de produto e checagem de partida.",
+    "blockLabel": "Estrutura setup",
+    "safetySummary": "Modelo editável sem valores de ajuste predefinidos. Inserir somente parâmetros validados pela engenharia de processo.",
+    "params": [
+      {
+        "label": "Linha / Máquina",
+        "value": "A definir"
+      },
+      {
+        "label": "Produto origem / destino",
+        "value": "A definir"
+      },
+      {
+        "label": "Meta de tempo",
+        "value": "A definir"
+      }
+    ],
+    "safetyItems": [
+      {
+        "label": "Segurança na troca",
+        "text": "Indicar bloqueios necessários durante remoção e montagem de ferramentas ou guias."
+      }
+    ],
+    "steps": [
+      {
+        "title": "Atividades externas (antes da parada)",
+        "detail": "Separar dispositivos, ferramentas, documentação e insumos previamente."
+      },
+      {
+        "title": "Troca e ajustes mecânicos/operacionais",
+        "detail": "Registrar ordem segura de desmontagem, limpeza e montagem."
+      },
+      {
+        "title": "Verificação inicial e liberação da linha",
+        "detail": "Conferir primeiras unidades e confirmar todas as proteções instaladas."
+      }
+    ]
+  },
+  {
+    "id": "MOD-TRN-01",
+    "codePrefix": "TRN",
+    "category": "checklist",
+    "title": "Passagem de Turno",
+    "description": "Checklist padronizado para comunicar status dos equipamentos, pendências abertas, riscos ativos e prioridades.",
+    "blockLabel": "Checklist de turno",
+    "safetySummary": "Registro informativo de continuidade operacional. Condições inseguras ou bloqueios ativos devem ser comunicados imediatamente ao supervisor.",
+    "params": [
+      {
+        "label": "Setor / Área",
+        "value": "A definir"
+      },
+      {
+        "label": "Turno entregue",
+        "value": "A definir"
+      },
+      {
+        "label": "Turno recebido",
+        "value": "A definir"
+      }
+    ],
+    "safetyItems": [
+      {
+        "label": "Avisos críticos de segurança",
+        "text": "Listar bloqueios LOTO ativos, áreas isoladas e permissões de trabalho em andamento."
+      }
+    ],
+    "steps": [
+      {
+        "title": "Revisar equipamentos em falha ou restrição",
+        "detail": "Informar código do ativo, sintoma e status da ordem de serviço."
+      },
+      {
+        "title": "Confirmar pendências prioritárias para o próximo turno",
+        "detail": "Alinhar responsáveis, peças pendentes e prazos combinados."
+      }
+    ]
+  },
+  {
+    "id": "MOD-MEL-01",
+    "codePrefix": "MEL",
+    "category": "ficha",
+    "title": "Registro de Melhoria",
+    "description": "Modelo simples para documentar oportunidade de melhoria, situação atual, proposta, risco e resultado esperado.",
+    "blockLabel": "Estrutura melhoria",
+    "safetySummary": "Alterações em máquinas, processos ou proteções exigem gestão de mudança e aprovação técnica formal antes da implantação.",
+    "params": [
+      {
+        "label": "Área / Ativo",
+        "value": "A definir"
+      },
+      {
+        "label": "Categoria",
+        "value": "Segurança / Qualidade / Confiabilidade"
+      },
+      {
+        "label": "Proponente",
+        "value": "A definir"
+      }
+    ],
+    "safetyItems": [
+      {
+        "label": "Avaliação de risco da mudança",
+        "text": "Confirmar se a melhoria introduz novos riscos ou exige atualização de POP/NR."
+      }
+    ],
+    "steps": [
+      {
+        "title": "Descrever problema ou oportunidade atual",
+        "detail": "Apresentar fatos observados, impacto e evidências disponíveis."
+      },
+      {
+        "title": "Detalhar proposta de solução e recursos",
+        "detail": "Informar etapas de execução, responsáveis e necessidade de validação técnica."
+      },
+      {
+        "title": "Definir critério de acompanhamento",
+        "detail": "Registrar como será medido o resultado após implantação."
+      }
+    ]
+  }
+]
