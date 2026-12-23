@@ -230,51 +230,38 @@ function validateAndSanitizeSteps(
   return { ok: true, items };
 }
 
-export function parseAndValidatePcmSnapshot(rawJson: string): {
-  ok: boolean;
-  snapshot?: PcmDiretoSnapshot;
-  error?: string;
-} {
-  if (typeof rawJson !== 'string') {
-    return {
-      ok: false,
-      error: 'O arquivo de snapshot está vazio.',
-    };
-  }
-
-  if (getUtf8ByteLength(rawJson) > MAX_IMPORT_BYTES) {
-    return {
-      ok: false,
-      error: 'O snapshot excede o limite máximo de 5 MB para importação local.',
-    };
-  }
-
+function readImportObject(
+  rawJson: string,
+  messages: { empty: string; oversized: string; malformed: string; unsafe: string },
+): { ok: true; obj: Record<string, unknown> } | { ok: false; error: string } {
+  if (typeof rawJson !== 'string') return { ok: false, error: messages.empty };
+  if (getUtf8ByteLength(rawJson) > MAX_IMPORT_BYTES) return { ok: false, error: messages.oversized };
   const sanitizedRaw = stripBom(rawJson);
-  if (!sanitizedRaw.trim()) {
-    return {
-      ok: false,
-      error: 'O arquivo de snapshot está vazio.',
-    };
-  }
+  if (!sanitizedRaw.trim()) return { ok: false, error: messages.empty };
 
   let parsed: unknown;
   try {
     parsed = JSON.parse(sanitizedRaw);
   } catch {
-    return {
-      ok: false,
-      error: 'O arquivo não contém JSON válido. Verifique a codificação e tente novamente.',
-    };
+    return { ok: false, error: messages.malformed };
   }
+  if (!isPlainObject(parsed) || hasUnsafeKeys(parsed)) return { ok: false, error: messages.unsafe };
+  return { ok: true, obj: parsed };
+}
 
-  if (!isPlainObject(parsed) || hasUnsafeKeys(parsed)) {
-    return {
-      ok: false,
-      error: 'Estrutura inválida: esperado objeto JSON seguro de snapshot.',
-    };
-  }
-
-  const obj = parsed;
+export function parseAndValidatePcmSnapshot(rawJson: string): {
+  ok: boolean;
+  snapshot?: PcmDiretoSnapshot;
+  error?: string;
+} {
+  const result = readImportObject(rawJson, {
+    empty: 'O arquivo de snapshot está vazio.',
+    oversized: 'O snapshot excede o limite máximo de 5 MB para importação local.',
+    malformed: 'O arquivo não contém JSON válido. Verifique a codificação e tente novamente.',
+    unsafe: 'Estrutura inválida: esperado objeto JSON seguro de snapshot.',
+  });
+  if (result.ok === false) return result;
+  const { obj } = result;
   if (
     obj.schemaVersion !== undefined &&
     (typeof obj.schemaVersion !== 'number' ||
@@ -562,46 +549,14 @@ export function parseAndValidateBackup(rawJson: string): {
   payload?: LibraryBackupPayload;
   error?: string;
 } {
-  if (typeof rawJson !== 'string') {
-    return {
-      ok: false,
-      error: 'O arquivo de backup está vazio.',
-    };
-  }
-
-  if (getUtf8ByteLength(rawJson) > MAX_IMPORT_BYTES) {
-    return {
-      ok: false,
-      error: 'O arquivo de backup excede o limite máximo de 5 MB para restauração local.',
-    };
-  }
-
-  const sanitizedRaw = stripBom(rawJson);
-  if (!sanitizedRaw.trim()) {
-    return {
-      ok: false,
-      error: 'O arquivo de backup está vazio.',
-    };
-  }
-
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(sanitizedRaw);
-  } catch {
-    return {
-      ok: false,
-      error: 'Arquivo JSON inválido ou corrompido.',
-    };
-  }
-
-  if (!isPlainObject(parsed) || hasUnsafeKeys(parsed)) {
-    return {
-      ok: false,
-      error: 'Estrutura de backup inválida ou com chaves não permitidas.',
-    };
-  }
-
-  const obj = parsed;
+  const result = readImportObject(rawJson, {
+    empty: 'O arquivo de backup está vazio.',
+    oversized: 'O arquivo de backup excede o limite máximo de 5 MB para restauração local.',
+    malformed: 'Arquivo JSON inválido ou corrompido.',
+    unsafe: 'Estrutura de backup inválida ou com chaves não permitidas.',
+  });
+  if (result.ok === false) return result;
+  const { obj } = result;
   if (obj.app !== 'Procedure Library') {
     return {
       ok: false,
