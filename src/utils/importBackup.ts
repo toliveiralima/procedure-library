@@ -1,3 +1,4 @@
+import { isValidCategory, isValidStatus } from './documentGuards.ts';
 import { SCHEMA_VERSION } from '../data/seedData.ts';
 import type {
   AppLanguage,
@@ -64,19 +65,6 @@ function isValidIsoDate(val: unknown): val is string {
 
 function isPlainObject(val: unknown): val is Record<string, unknown> {
   return Boolean(val) && typeof val === 'object' && !Array.isArray(val);
-}
-
-function isValidCategory(val: unknown): val is DocCategory {
-  return val === 'ficha' || val === 'checklist' || val === 'seguranca';
-}
-
-function isValidStatus(val: unknown): val is DocStatus {
-  return (
-    val === 'Publicado' ||
-    val === 'Em revisão' ||
-    val === 'Rascunho' ||
-    val === 'Arquivado'
-  );
 }
 
 function isValidTheme(val: unknown): val is ThemeMode {
