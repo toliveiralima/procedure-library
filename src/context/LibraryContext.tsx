@@ -133,7 +133,7 @@ function getInitialThemeMode(): ThemeMode {
   } catch {
     // ignore storage errors
   }
-  return 'system';
+  return 'light';
 }
 
 function getSystemPrefersDark(): boolean {

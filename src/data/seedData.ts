@@ -16,7 +16,7 @@ export const DEFAULT_PREFERENCES: AppPreferences = {
   defaultAuthor: 'Ana Souza',
   language: 'pt-BR',
   defaultExportFormat: 'docx',
-  theme: 'system',
+  theme: 'light',
   updatedAt: '2026-12-19T14:00:00.000Z',
 };
 

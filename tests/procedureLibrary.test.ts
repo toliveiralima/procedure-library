@@ -748,6 +748,8 @@ test('Offline PWA: validação do manifest nativo com ícone oficial aprovado', 
   assert.equal(parsed.display, 'standalone');
   assert.deepEqual(parsed.icons, [
     { src: '/icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' },
+    { src: '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+    { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
   ]);
   assert.equal(res.hasInstallableIcons, true);
 
