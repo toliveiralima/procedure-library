@@ -207,11 +207,6 @@
   .dark * {
     scrollbar-color: #4A4A4A transparent;
   }
-
-  /* Reserved official logo slot hides empty outline until official SVG is mounted */
-  [data-logo-slot='official']:empty {
-    display: none;
-  }
 }
 
 @media screen {
