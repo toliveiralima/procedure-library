@@ -15,11 +15,12 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="ProcedureLib" />
     <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <script>
       (function () {
         try {
-          var mode = localStorage.getItem('procedure_library_theme') || 'system';
+          var mode = localStorage.getItem('procedure_library_theme') || 'light';
           var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
           var isDark = mode === 'dark' || (mode === 'system' && prefersDark);
           document.documentElement.classList.toggle('dark', isDark);
