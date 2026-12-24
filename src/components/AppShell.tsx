@@ -1,7 +1,6 @@
 import {
   AlertCircle,
   AlertTriangle,
-  BookOpen,
   CheckCircle2,
   ChevronRight,
   CloudOff,
@@ -299,19 +298,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       : `Tema claro ativo${themeMode === 'system' ? ' (sistema)' : ''}. Alternar para tema escuro.`;
 
   const renderBrandMark = () => (
-    <>
-      <span
-        data-logo-slot="official"
-        aria-hidden="true"
-        className="shrink-0"
-      />
-      <span
-        aria-hidden="true"
-        className="flex items-center justify-center rounded-md w-8 h-8 shrink-0 bg-light-primary dark:bg-dark-primary text-white"
-      >
-        <BookOpen size={18} strokeWidth={2.2} />
-      </span>
-    </>
+    <img
+      data-logo-slot="official"
+      src="/icon.svg"
+      alt=""
+      width={32}
+      height={32}
+      aria-hidden="true"
+      className="w-8 h-8 rounded-lg shrink-0"
+    />
   );
 
   return (

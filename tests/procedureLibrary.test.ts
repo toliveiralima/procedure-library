@@ -733,7 +733,7 @@ test('Persistência e Exportação (fixture isolada): falha de cota IndexedDB e 
   assert.ok(minimalDocx.byteLength > 1000);
 });
 
-test('Offline PWA: validação do manifest nativo preservando icons vazio', () => {
+test('Offline PWA: validação do manifest nativo com ícone oficial aprovado', () => {
   const manifestPath = path.resolve(
     process.cwd(),
     'public/manifest.webmanifest'
@@ -746,8 +746,10 @@ test('Offline PWA: validação do manifest nativo preservando icons vazio', () =
   assert.equal(parsed.start_url, '/');
   assert.equal(parsed.scope, '/');
   assert.equal(parsed.display, 'standalone');
-  assert.deepEqual(parsed.icons, []);
-  assert.equal(res.hasInstallableIcons, false);
+  assert.deepEqual(parsed.icons, [
+    { src: '/icon.svg', sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' },
+  ]);
+  assert.equal(res.hasInstallableIcons, true);
 
   const badManifest = validateWebAppManifest({
     ...parsed,
@@ -1297,7 +1299,7 @@ test('Offline SW (shared runtime): verifica dist/sw.js do Vite e testa a lógica
     'dist/sw.js está desatualizado em relação ao scripts/generateSw.ts atual.'
   );
 
-  // Confirm dist/manifest.webmanifest matches public/manifest.webmanifest and keeps icons: []
+  // Confirm dist/manifest.webmanifest matches public/manifest.webmanifest with official icon
   const pubManifestRaw = fs.readFileSync(
     path.resolve(process.cwd(), 'public/manifest.webmanifest'),
     'utf8'
@@ -1309,7 +1311,7 @@ test('Offline SW (shared runtime): verifica dist/sw.js do Vite e testa a lógica
   assert.equal(distManifestRaw, pubManifestRaw);
   const manifestValidation = validateWebAppManifest(JSON.parse(distManifestRaw));
   assert.equal(manifestValidation.ok, true);
-  assert.equal(manifestValidation.hasInstallableIcons, false);
+  assert.equal(manifestValidation.hasInstallableIcons, true);
 
   assert.ok(precacheUrls.includes('/index.html'));
   assert.ok(precacheUrls.includes('/manifest.webmanifest'));
