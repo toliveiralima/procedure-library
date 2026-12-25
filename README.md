@@ -98,3 +98,9 @@ Mantenha `tailwind.config.js` e `desktop-header.js` junto dos HTMLs em `design/`
 Para usar um HTML isolado no Stitch ou no AI Studio, execute na raiz com Python 3
 `python scripts/exportar_html.py . ../procedure-html` e use o arquivo gerado.
 Escolha uma pasta de saída nova a cada exportação.
+
+## Portfólio oficial e estudo de caso
+
+- **Portfólio:** [toliveiralima.dev](https://toliveiralima.pages.dev/)
+- **Estudo de caso (PT-BR):** [Procedure Library — toliveiralima.dev](https://toliveiralima.pages.dev/projects/procedure-library/)
+- **Case study (EN):** [Procedure Library — toliveiralima.dev](https://toliveiralima.pages.dev/en/projects/procedure-library/)
