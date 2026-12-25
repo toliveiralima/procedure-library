@@ -1,6 +1,6 @@
 # Procedure Library
 
-Create, revise and export technical procedures and checklists locally. Sample documents are for demonstration only. A software license is pending.
+Create, revise and export technical procedures and checklists locally. Sample documents are for demonstration only. Licensed under [Apache License 2.0](./LICENSE).
 
 Aplicação web **local-first** (React + TypeScript + Vite) para consulta, edição estruturada em blocos, controle de revisões e exportação local de procedimentos técnicos, fichas de equipamento, checklists de manutenção e instruções de segurança (LOTO).
 
@@ -90,7 +90,7 @@ npm run preview
 
 ## Licença
 
-**Decisão pendente:** nenhuma licença de software foi definida ou aprovada para este repositório até o momento.
+Distribuído sob a [Apache License 2.0](./LICENSE) (`Copyright 2026 Thiago Oliveira Lima`).
 
 ## Protótipos avulsos
 
